@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cachet in beeld</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:5vw;max-width:1510px;background:#111322;color:#fafaff;font:16px/1.5 system-ui}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em}h2{font-size:22px;margin-top:0}
+main{display:grid;grid-template-columns: minmax(0,1fr) minmax(260px,28%);gap:32px}
+video{width:100%;aspect-ratio:16/9;background:#080913;display:block;border-radius:16px}
+a{color:#babaff;text-underline-offset:4px}nav{display:flex;flex-direction:column;gap:4px;margin-bottom:32px}
+nav a,button{display:flex;align-items:baseline;gap:14px;padding:12px;border-radius:10px;text-decoration:none;text-align:left;color:inherit}
+nav a[aria-current],a:hover,button:hover{background:#282946}span{font-variant-numeric:tabular-nums;color:#a6e9d8}
+button{border:none;background:none;cursor:pointer;width:100%;font:inherit;font-size:15px}
+footer{padding:18px 0;color:#b5b7c8;font-size:14px}footer strong{font-size:18px;color:white}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:8px}body{padding:4vw}}
+</style>
+<header><h1>Cachet in beeld</h1><span>Videolessen</span></header>
+<main><section><div id="player"></div><footer><strong id="title"></strong>
+<a id="download" download>Video downloaden</a><a id="subtitles" download>Ondertitels</a></footer></section>
+<aside><nav aria-label="Lessen"></nav><h2>In deze les</h2><div id="chapters"></div></aside></main>
+<script>
+const lessons=[{"id": "les-01", "title": "Je eerste fragment", "chapters": [{"start": 0, "title": "⇧⌘Spatie  ·  Open Cachet"}, {"start": 6.24, "title": "Zoek op titel of afkorting"}, {"start": 10.92, "title": "Vul je naam in en druk op Return"}, {"start": 16.4, "title": "⌘N  ·  Maak een eigen fragment"}, {"start": 22.52, "title": "⌘S  ·  Bewaar en probeer ;welkom"}], "captions": [{"start": 0.55, "end": 2.3000000000000003, "text": "Zet je cursor in een bericht."}, {"start": 2.55, "end": 6.140000000000001, "text": "Open Cachet met Shift,\nCommand en de spatiebalk."}, {"start": 6.47, "end": 8.22, "text": "Zoek naar Ondertekening."}, {"start": 8.47, "end": 10.860000000000001, "text": "Druk op Return om dit fragment te openen."}, {"start": 11.110000000000001, "end": 11.98, "text": "Typ je naam."}, {"start": 12.23, "end": 16.38, "text": "Controleer de ondertekening en druk op\nReturn om die in je bericht te zetten."}, {"start": 16.55, "end": 19.099999999999998, "text": "Met Command N maak je een eigen fragment."}, {"start": 19.35, "end": 22.58, "text": "Zet Naam tussen dubbele\naccolades voor een invulveld."}, {"start": 22.63, "end": 24.3, "text": "Bewaar met Command S."}, {"start": 24.63, "end": 26.830000000000002, "text": "Zoek je nieuwe fragment op de afkorting,"}, {"start": 26.830000000000002, "end": 29.9, "text": "of zet automatisch vervangen\naan in de instellingen."}]}, {"id": "les-02", "title": "Herschrijf een selectie", "chapters": [{"start": 0, "title": "⌘,  ·  Koppel eerst je AI-aanbieder"}, {"start": 8.0, "title": "Controleer je selectie en de opdracht"}, {"start": 15.84, "title": "Lees het antwoord  ·  Voorbeeld met testtekst"}, {"start": 21.28, "title": "⌘↩  ·  Vervang je selectie"}, {"start": 27.0, "title": "⌘E  ·  Kies een model per fragment"}], "captions": [{"start": 0.55, "end": 2.94, "text": "Koppel eerst een aanbieder\nin de instellingen."}, {"start": 3.2700000000000005, "end": 7.9, "text": "Selecteer een zin in je teksteditor en\nzoek in Cachet naar Tekst verbeteren."}, {"start": 8.23, "end": 10.3, "text": "Je selectie staat al in het tekstveld."}, {"start": 10.55, "end": 12.22, "text": "Lees ook de opdracht eronder."}, {"start": 12.55, "end": 15.82, "text": "Pas als je op Genereer klikt,\nwordt de tekst verstuurd."}, {"start": 15.99, "end": 18.22, "text": "Hier zie je een voorbeeld\nvan een kortere zin."}, {"start": 18.55, "end": 21.259999999999998, "text": "Klik in het antwoord om de\ntekst zelf nog te wijzigen."}, {"start": 21.43, "end": 23.02, "text": "Voeg bijvoorbeeld een bedankje toe."}, {"start": 23.35, "end": 27.02, "text": "Druk op Command Return om de\ngeselecteerde zin te vervangen."}, {"start": 27.11, "end": 30.3, "text": "Druk op Command E om een\nslim fragment te bewerken."}, {"start": 30.55, "end": 34.94, "text": "Kies een eigen model of kies Standaard\nom je algemene instelling te volgen."}]}, {"id": "les-03", "title": "Eerdere kopieën en schone links", "chapters": [{"start": 0, "title": "⇧⌘V  ·  Open de geschiedenis in Cachet"}, {"start": 8.24, "title": "Zoek een kopie en druk op Return"}, {"start": 14.92, "title": "Kopieer een link en zoek ;link"}, {"start": 18.92, "title": "Controleer de korte link"}, {"start": 24.36, "title": "↩  ·  Invoegen     ⌘↩  ·  Kopiëren"}], "captions": [{"start": 0.55, "end": 3.2600000000000002, "text": "Zet de klembordgeschiedenis\naan in de instellingen."}, {"start": 3.51, "end": 5.1000000000000005, "text": "Kopieer een paar teksten."}, {"start": 5.1899999999999995, "end": 8.14, "text": "Open Cachet en druk op Shift Command V."}, {"start": 8.47, "end": 10.22, "text": "Zoek bijvoorbeeld op planning."}, {"start": 10.47, "end": 12.420000000000002, "text": "Met Return voeg je de tekst in."}, {"start": 12.47, "end": 14.940000000000001, "text": "Met het prullenmandje\nwis je de geschiedenis."}, {"start": 15.030000000000001, "end": 18.939999999999998, "text": "Kopieer nu een link en zoek in\nCachet naar Link opschonen."}, {"start": 19.03, "end": 21.419999999999998, "text": "Cachet vult het adres van je klembord in."}, {"start": 21.51, "end": 24.3, "text": "Hieronder zie je de link\nzonder de reclamecode."}, {"start": 24.55, "end": 28.22, "text": "Bij dit Amazon-product blijven alleen\nde winkel en het productnummer over."}, {"start": 28.470000000000002, "end": 32.85999999999999, "text": "Druk op Return om in te voegen of\nCommand Return om te kopiëren."}]}]
+const get=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+const timestamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+function row(element,key,text){
+ const node=document.createElement(element),label=document.createElement('span')
+ label.textContent=key
+ node.append(label,document.createTextNode(text))
+ return node
+}
+lessons.forEach((lesson,i)=>{
+ const link=row('a',String(i+1).padStart(2,'0'),lesson.title)
+ link.href='#'+lesson.id
+ nav.append(link)
+})
+function change(){
+ const lesson=lessons.find(x=>x.id===location.hash.slice(1))||lessons[0]
+ for(const a of nav.children){if(a.hash==='#'+lesson.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ document.querySelector('video')?.pause()
+ const v=document.createElement('video')
+ v.controls=true
+ v.playsInline=true
+ v.preload='auto'
+ v.src=lesson.id+'.mp4'
+ get('player').replaceChildren(v)
+ const track=v.addTextTrack('captions','Nederlands','nl')
+ for(const c of lesson.captions)track.addCue(new VTTCue(c.start,c.end,c.text))
+ track.mode='disabled'
+ get('title').textContent=lesson.title
+ get('download').href=v.src
+ get('subtitles').href=lesson.id+'.srt'
+ get('chapters').replaceChildren()
+ for(const c of lesson.chapters){
+   const b=row('button',timestamp(c.start),c.title)
+   b.onclick=()=>{v.currentTime=c.start;v.play().catch(err=>{if(err.name!=='AbortError')console.warn(err.name)})}
+   get('chapters').append(b)
+ }
+ const key='video:'+document.title+':'+lesson.id
+ v.onloadedmetadata=()=>{try{const pos=Number(localStorage.getItem(key));if(pos>1&&pos<v.duration-2)v.currentTime=pos}catch{}}
+ v.onpause=()=>{try{localStorage.setItem(key,String(v.ended?0:v.currentTime))}catch{}}
+}
+window.addEventListener('hashchange',change)
+change()
+</script>
+</html>

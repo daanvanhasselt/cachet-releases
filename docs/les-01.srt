@@ -1,0 +1,48 @@
+1
+00:00:00,550 --> 00:00:02,300
+Zet je cursor in een bericht.
+
+2
+00:00:02,550 --> 00:00:06,140
+Open Cachet met Shift,
+Command en de spatiebalk.
+
+3
+00:00:06,470 --> 00:00:08,220
+Zoek naar Ondertekening.
+
+4
+00:00:08,470 --> 00:00:10,860
+Druk op Return om dit fragment te openen.
+
+5
+00:00:11,110 --> 00:00:11,980
+Typ je naam.
+
+6
+00:00:12,230 --> 00:00:16,380
+Controleer de ondertekening en druk op
+Return om die in je bericht te zetten.
+
+7
+00:00:16,550 --> 00:00:19,100
+Met Command N maak je een eigen fragment.
+
+8
+00:00:19,350 --> 00:00:22,580
+Zet Naam tussen dubbele
+accolades voor een invulveld.
+
+9
+00:00:22,630 --> 00:00:24,300
+Bewaar met Command S.
+
+10
+00:00:24,630 --> 00:00:26,830
+Zoek je nieuwe fragment op de afkorting,
+
+11
+00:00:26,830 --> 00:00:29,900
+of zet automatisch vervangen
+aan in de instellingen.
+

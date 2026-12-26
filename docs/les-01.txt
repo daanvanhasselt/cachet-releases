@@ -1,0 +1,9 @@
+Zet je cursor in een bericht. Open Cachet met Shift, Command en de spatiebalk.
+
+Zoek naar Ondertekening. Druk op Return om dit fragment te openen.
+
+Typ je naam. Controleer de ondertekening en druk op Return om die in je bericht te zetten.
+
+Met Command N maak je een eigen fragment. Zet Naam tussen dubbele accolades voor een invulveld.
+
+Bewaar met Command S. Zoek je nieuwe fragment op de afkorting, of zet automatisch vervangen aan in de instellingen.

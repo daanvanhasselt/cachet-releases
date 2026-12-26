@@ -1,36 +1,308 @@
 <!doctype html>
 <html lang="nl">
+<head>
+<meta name="cachet-version" content="0.2.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cachet in beeld</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:5vw;max-width:1510px;background:#111322;color:#fafaff;font:16px/1.5 system-ui}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-header{margin-bottom:28px}
-#app-download{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 10px;border-radius:12px;background:#a6e9d8;color:#101827;font-weight:650;text-decoration:none}
-#app-download:hover{background:#c2f6e8}
-#app-download:focus-visible{outline:3px solid white;outline-offset:4px}
-@media(max-width:600px){#app-download{width:100%}header{margin-bottom:18px}}
-h1{margin:0;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em}h2{font-size:22px;margin-top:0}
-main,header{display:grid;grid-template-columns: minmax(0,1fr) minmax(260px,28%);gap:32px}
-video{width:100%;aspect-ratio:16/9;background:#080913;display:block;border-radius:16px}
-a{color:#babaff;text-underline-offset:4px}nav{display:flex;flex-direction:column;gap:4px;margin-bottom:32px}
-nav a,button{display:flex;align-items:baseline;gap:14px;padding:12px;border-radius:10px;text-decoration:none;text-align:left;color:inherit}
-nav a[aria-current],a:hover,button:hover{background:#282946}span{font-variant-numeric:tabular-nums;color:#a6e9d8}
-button{border:none;background:none;cursor:pointer;width:100%;font:inherit;font-size:15px}
-footer{padding:18px 0;color:#b5b7c8;font-size:14px}footer strong{font-size:18px;color:white}
-@media(max-width:850px){header{display:flex;gap:14px}#app-download{padding-inline:19px}main{grid-template-columns:1fr;gap:8px}body{padding:4vw}}
+:root {
+  color-scheme: dark;
+  --bg: #101314; --surface: #191d1f; --line: #2d3335;
+  --text: #f3f6f7; --muted: #a7b1b5; --mint: #95e9d1; --wash: #1c3531;
+  --gap: clamp(24px, 3vw, 48px);
+  --side: clamp(295px, 25vw, 356px);
+  --work-height: max(575px, 100dvh - 105px);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text); background: var(--bg);
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; width: min(94%, 1440px); padding-bottom: 18px }
+h1,h2,p { margin: 0 }
+h1 { font-size: clamp(18px, 1.65vw, 25px); letter-spacing: -.025em; line-height: 1.25 }
+h2 { font-size: 17px; letter-spacing: -.02em; line-height: 1.35 }
+a,button { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent }
+button { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; text-align: left }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, select:focus-visible {
+  outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 4px
+}
+svg { flex: none; width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+.bar, .brand, .meta, .resources, .tools, .section-head, #follow, .action {
+  display: flex; align-items: center; gap: 12px
+}
+.bar,.section-head,.meta { justify-content: space-between }
+.bar { padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 18px }
+.brand { font-size: 21px; font-weight: 650; letter-spacing: -.035em; gap: 10px }
+.brand img { margin-left: -5px }
+.brand small { font-size: 16px; font-weight: 450; color: var(--muted); letter-spacing: -.01em; border-left: 1px solid #444d4e; padding-left: 14px; margin-left: 4px }
+#browse { margin-left: auto }
+#browse, #find { gap: 9px; padding: 0 12px; min-height: 41px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 14px }
+#browse:hover, #find:hover { background: var(--line) }
+kbd { font: inherit; font-size: 12px; padding: 0 6px; border: 1px solid #444d4e; border-radius: 4px; color: var(--muted) }
+body:has(dialog[open]) { overflow: hidden }
+dialog { padding: 0; width: min(610px,94vw); max-width: 94vw; margin: min(14dvh,110px) auto auto; border: 1px solid #384144; border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: 0 20px 70px #0008 }
+dialog::backdrop { background: #020607ae; backdrop-filter: blur(5px) }
+.query { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 20px; border-bottom: 1px solid #394245 }
+.query > svg { width: 21px; height: 21px; color: var(--mint) }
+#query { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; padding: 0; color: inherit; font: inherit; font-size: 17px }
+#query::placeholder { color: var(--muted) }
+.close { display: grid; place-items: center; width: 40px; height: 40px; color: var(--muted) }
+.close:hover { color: var(--text) }
+#summary { padding: 14px 21px 8px; color: var(--muted); font-size: 13px }
+#hits { max-height: min(53dvh,480px); padding: 0 8px 8px; display: grid; gap: 3px }
+.hit { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 14px; align-items: baseline; padding: 11px 13px; border-radius: 9px; cursor: pointer; font-size: 14px; overflow-wrap: anywhere }
+.hit strong { font-weight: 590; font-size: 15px }
+.hit span { grid-column: 1 / -1; color: #c3ccce }
+.hit[aria-selected=true] { background: var(--wash); box-shadow: inset 0 0 0 1px #385952 }
+.hit[aria-selected=true] time { color: var(--mint) }
+.hit:hover { background: #2a3737 }
+.hit mark { background: transparent; color: var(--mint); font-weight: 650 }
+.action { gap: 7px; color: var(--muted); font-size: 13px; font-weight: 500; min-height: 32px }
+.action:hover, .jump:hover, .chapter:hover { color: var(--mint) }
+#app-download { background: var(--mint); color: #0c2621; justify-content: center; padding: 10px 16px; font-size: 14px; font-weight: 620; border-radius: 10px }
+#app-download:hover { background: #b6f5e3 }
+main { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); gap: var(--gap) }
+.viewer,aside { min-width: 0 }
+#player { background: #060909; border-radius: 13px; overflow: hidden }
+video { display: block; width: 100%; aspect-ratio: 16 / 9 }
+.meta { padding: 13px 0 15px; flex-wrap: wrap; row-gap: 4px }
+.resources { gap: 18px }
+.resources > * { white-space: nowrap }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 22px; border-bottom: 1px solid var(--line) }
+.dialog-head h2 { font-size: 19px }
+#sharing { width: min(475px,94vw); margin: auto }
+.share-body { padding: 18px 22px 22px }
+#moment { font-size: 16px; font-weight: 580; overflow-wrap: anywhere }
+#where { display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--muted); margin: 4px 0 16px }
+#where time { color: var(--mint); font-weight: 600 }
+.copy-row { display: flex; gap: 8px; flex-wrap: wrap }
+#permalink { min-width: 130px; flex: 1; background: var(--bg); color: var(--text); border: 1px solid #444d4e; border-radius: 8px; padding: 9px 10px; font: 15px/1.4 ui-monospace, monospace }
+#permalink:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px }
+#copy { border-radius: 8px; padding: 10px 15px; background: var(--mint); color: #0c2621; font-size: 14px; font-weight: 600; text-align: center; flex: 1 0 auto }
+#share-note { margin-top: 12px; font-size: 14px; color: var(--muted) }
+#copy-status:not(:empty) { margin-top: 10px; color: var(--mint); font-size: 14px }
+.section-head { min-height: 36px }
+.tools { gap: 20px }
+.reading { border-top: 1px solid var(--line); padding-top: 11px }
+#follow { font-size: 13px; gap: 8px; color: var(--muted); white-space: nowrap; min-height: 36px }
+#follow::after { content: ''; width: 30px; height: 18px; border-radius: 12px; background: radial-gradient(circle at 9px center,#fff 6px,transparent 7px) #555e61 }
+#follow[aria-checked=true]::after { background: radial-gradient(circle at 21px center,#10352d 6px,transparent 7px) var(--mint) }
+.scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #445152 transparent }
+#transcript { position: relative; margin-top: 6px; height: clamp(146px, 24vh, 300px); padding: 0 8px 0 0 }
+.line { display: grid; grid-template-columns: 3.35em minmax(0,1fr); align-items: baseline; padding: 6px 3px 8px; font-size: 16px; line-height: 1.7; color: #b5bfc2 }
+.sentence.reading-now { color: var(--text); background: rgb(149 233 209 / 7%); border-radius: 4px; box-shadow: 0 0 0 2px rgb(149 233 209 / 7%); -webkit-box-decoration-break: clone; box-decoration-break: clone }
+.line p { max-width: 82ch; white-space: pre-wrap; overflow-wrap: anywhere }
+.jump,time,.number { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: .01em }
+.jump { padding: 2px 0; width: fit-content }
+.current .jump { color: var(--mint) }
+.word { cursor: pointer }
+.word:hover { color: var(--mint) }
+.word.spoken { text-decoration: underline solid var(--mint) 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none }
+aside { display: flex; flex-direction: column; gap: 23px }
+aside .section-head { margin: 0 0 10px }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
+nav { display: grid; gap: 4px; max-height: 36vh }
+nav a, .chapter { display: grid; align-items: center; font-size: 14px; gap: 12px; line-height: 1.4; width: 100%; border-radius: 9px; overflow-wrap: anywhere }
+nav a { grid-template-columns: 28px 1fr auto; min-height: 52px; padding: 9px 12px; font-weight: 530 }
+nav a:hover, .chapter:hover { background: var(--surface) }
+nav a[aria-current] { background: var(--wash); color: var(--mint) }
+nav a[aria-current] time { color: var(--mint) }
+.number { background: #252a2d; font-size: 12px; display: grid; width: 28px; height: 28px; place-items: center; border-radius: 7px }
+[aria-current] .number { background: var(--mint); color: #122623 }
+.number svg { fill: currentColor; stroke: none; width: 16px }
+.outline { border-top: 1px solid var(--line); padding-top: 17px }
+#chapters { max-height: max(260px, 47vh) }
+.chapter { grid-template-columns: 42px 1fr; color: #c3ccce; padding: 9px 12px; min-height: 40px; gap: 8px }
+.chapter[aria-current],.chapter[aria-current] time { color: var(--mint) }
+.chapter[aria-current] { box-shadow: inset 3px 0 var(--mint); border-radius: 2px 8px 8px 2px; background: #192323 }
+nav a:focus-visible,.chapter:focus-visible { outline-offset: -2px }
+#mobile { display: none }
+#contents { width: min(1060px,94vw); margin: auto; max-height: 90dvh; overflow: hidden }
+#contents[open] { display: flex; flex-direction: column }
+#contents .dialog-head { padding: 18px 18px 18px 28px }
+#contents h2 { font-size: 23px; letter-spacing: -.035em }
+#stats { margin-top: 4px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+#catalog { --columns: 3; --gutter: 28px; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 20px var(--gutter); padding: 22px 24px 24px }
+#catalog section:first-child { grid-column: 1 / -1; border-bottom: 1px solid #343c3e; padding-bottom: 20px }
+#catalog section:first-child .topics { columns: var(--columns); column-gap: var(--gutter) }
+#catalog h3 { margin: 0 0 8px; font-size: 16px; font-weight: 610; letter-spacing: -.015em }
+#catalog a { display: grid; align-items: center; overflow-wrap: anywhere; border-radius: 8px; gap: 10px; padding: 5px 8px; line-height: 1.4 }
+#catalog a:hover { background: #2a3335; color: var(--mint) }
+#catalog a:focus-visible { outline-offset: -2px }
+.course { grid-template-columns: 28px 1fr auto; min-height: 40px }
+.course .number { background: #2a3335; color: #c1cccf }
+.course[aria-current] .number { color: #0c2621; background: var(--mint) }
+#catalog .topic { font-size: 14px; color: #c3ccce; grid-template-columns: 37px minmax(0,1fr); min-height: 36px; break-inside: avoid }
+#catalog .topic[aria-current] { background: var(--wash); color: var(--mint) }
+.topic[aria-current] time { color: var(--mint) }
+@media (min-width: 1001px) and (max-width: 1120px) {
+  #catalog { --gutter: 16px }
+  #catalog h3 { font-size: 15px }
+}
+@media (max-width: 1000px) {
+  #catalog { --columns: 2; --gutter: 16px }
+}
+@media (max-width: 700px) {
+  #catalog { --columns: 1; padding: 14px 10px 20px; gap: 14px }
+  #catalog section:not(:last-child) { border-bottom: 1px solid #343c3e; padding-bottom: 14px }
+  #catalog .topic { min-height: 44px }
+  #catalog h3 { margin-bottom: 3px }
+  #contents .dialog-head { padding: 14px 8px 14px 18px }
+  #contents h2 { font-size: 20px }
+  #stats { font-size: 13px }
+}
+@media (min-width: 901px) {
+  /* Keep the video, controls and at least three lines of speech visible together. */
+  body { max-width: max(880px, calc((var(--work-height) - 280px) * 16 / 9 + var(--gap) + var(--side))) }
+  .viewer, aside { height: var(--work-height); min-height: 0 }
+  .viewer { display: flex; flex-direction: column }
+  .outline { display: flex; flex-direction: column; min-height: 0 }
+  #chapters { max-height: none }
+  nav { max-height: 32vh }
+  .chapter { min-height: 36px; padding-block: 7px }
+}
+@media (min-width: 901px) and (max-height: 835px) {
+  nav a { min-height: 44px; padding-block: 7px }
+  aside { gap: 16px }
+  .outline { padding-top: 12px }
+  .chapter { min-height: 33px; padding-block: 6px }
+  aside .section-head { margin-bottom: 6px }
+  #transcript { height: 0; min-height: 140px; flex: 1; max-height: 330px }
+  .reading { display: flex; flex: 1; flex-direction: column; min-height: 0 }
+  #player,.meta { flex: none }
+}
+@media (max-width: 900px) {
+  body { width: min(92%, 760px) }
+  main { display: block }
+  .bar { padding: 12px 0; margin-bottom: 12px; flex-wrap: wrap }
+  .playlist { display: none }
+  #mobile { display: block; width: 100%; position: relative; margin-bottom: 12px }
+  select { font: inherit; font-size: 15px; width: 100%; min-height: 42px; padding: 0 10px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); color: var(--text) }
+  .outline { margin-top: 18px }
+  #chapters { max-height: none }
+  #transcript { height: clamp(185px, 30dvh, 310px) }
+  #browse span, #find span, kbd { display: none }
+  #browse, #find { min-width: 42px; justify-content: center }
+}
+@media (max-width: 585px) {
+  .bar { flex-wrap: wrap; gap: 8px; border: 0; margin: 0 }
+  #app-download { width: 100% }
+  #permalink { flex-basis: 100%; font-size: 16px }
+  dialog { margin-top: 3dvh }
+  #hits { max-height: 40dvh }
+  .query { gap: 8px; padding-left: 14px }
+  #query { font-size: 16px }
+  .brand { font-size: 19px }
+  .brand small { display: none }
+  .brand img { width: 38px; height: 38px }
+  .brand small { font-size: 15px }
+  .meta { padding: 16px 0 8px }
+  .resources { flex-basis: 100%; gap: 14px; flex-wrap: wrap }
+  .tools { gap: 14px }
+  .tools .action { width: 30px; min-height: 38px; justify-content: center }
+  .tools .action span { display: none }
+  .line { font-size: 16px; grid-template-columns: 3em 1fr }
+  .chapter { min-height: 44px }
+  #transcript { overscroll-behavior: auto }
+}
 </style>
-<header><h1>Cachet in beeld</h1><a id="app-download" href="https://github.com/daanvanhasselt/cachet-releases/releases/latest" target="_blank" rel="noopener noreferrer">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-Download Cachet voor Mac</a></header>
-<main><section><div id="player"></div><footer><strong id="title"></strong>
-<a id="download" download>Video downloaden</a><a id="subtitles" download>Ondertitels</a></footer></section>
-<aside><nav aria-label="Lessen"></nav><h2>In deze les</h2><div id="chapters"></div></aside></main>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+</svg>
+<header class="bar">
+  <div class="brand"><img width="44" height="44" alt="" src="data:image/png;base64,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">Cachet<small>Videolessen</small></div>
+  <button class="action" id="browse" aria-label="Inhoudsopgave" aria-haspopup="dialog" title="Inhoudsopgave">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.3"/></svg><span>Inhoudsopgave</span>
+  </button>
+  <button class="action" id="find" aria-label="Zoek in alle lessen" aria-haspopup="dialog" aria-keyshortcuts="/" title="Zoek in alle lessen (/)">
+    <svg aria-hidden="true"><use href="#glass"/></svg><span>Zoeken</span><kbd aria-hidden="true">/</kbd>
+  </button>
+  <a id="app-download" class="action" href="https://github.com/daanvanhasselt/cachet-releases/releases/latest" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true"><use href="#down"/></svg>Download Cachet voor Mac
+  </a>
+</header>
+<dialog id="search" aria-label="Zoek in alle lessen">
+  <div class="query">
+    <svg aria-hidden="true"><use href="#glass"/></svg>
+    <input autofocus id="query" type="text" role="combobox" aria-label="Zoek in alle lessen" placeholder="Zoek in alle lessen" aria-autocomplete="list" aria-expanded="true" aria-controls="hits" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    <button class="close" id="dismiss" aria-label="Sluiten" title="Sluiten (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <p id="summary" role="status"></p>
+  <div class="scroll" id="hits" role="listbox" aria-label="Zoekresultaten"></div>
+</dialog>
+<dialog id="contents" aria-labelledby="contents-title">
+  <div class="dialog-head">
+    <div><h2 id="contents-title">Inhoudsopgave</h2><p id="stats"></p></div>
+    <button class="close" aria-label="Sluiten" title="Sluiten (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div id="catalog" class="scroll"></div>
+</dialog>
+<dialog id="sharing" aria-labelledby="share-title">
+  <div class="dialog-head">
+    <h2 id="share-title">Deel dit moment</h2>
+    <button class="close" aria-label="Sluiten" title="Sluiten (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="share-body">
+    <p id="moment"></p>
+    <p id="where"></p>
+    <div class="copy-row">
+      <input id="permalink" type="text" readonly aria-label="Link of tijdcode" aria-describedby="share-note">
+      <button autofocus id="copy">Kopieer</button>
+    </div>
+    <p id="share-note"></p>
+    <p id="copy-status" role="status"></p>
+  </div>
+</dialog>
+<main>
+  <section class="viewer" aria-labelledby="title">
+    <div id="mobile"><select aria-label="Kies een les"></select></div>
+    <div id="player"></div>
+    <div class="meta">
+      <h1 id="title"></h1>
+      <div class="resources">
+        <button id="share" class="action" aria-haspopup="dialog" title="Deel dit moment" aria-label="Deel dit moment">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>Delen
+        </button>
+        <a class="action" id="download" download aria-label="Video downloaden"><svg aria-hidden="true"><use href="#down"/></svg>Video</a>
+        <a class="action" id="subtitles" download aria-label="Ondertitels downloaden"><svg aria-hidden="true"><use href="#down"/></svg>Ondertitels</a>
+      </div>
+    </div>
+    <section class="reading" aria-labelledby="transcript-title">
+      <div class="section-head">
+        <h2 id="transcript-title">Transcript</h2>
+        <div class="tools">
+          <a class="action" id="text-file" download aria-label="Transcript downloaden" title="Transcript downloaden">
+            <svg aria-hidden="true"><use href="#down"/></svg><span>Tekst</span>
+          </a>
+          <button type="button" id="follow" role="switch" aria-checked="true" aria-controls="transcript">Meescrollen</button>
+        </div>
+      </div>
+      <div id="transcript" class="scroll" tabindex="0" role="region" aria-label="Gesproken tekst"></div>
+    </section>
+  </section>
+  <aside>
+    <section class="playlist">
+      <div class="section-head"><h2>Lessen</h2><span class="count" id="total"></span></div>
+      <nav class="scroll" aria-label="Lessen"></nav>
+    </section>
+    <section class="outline">
+      <div class="section-head"><h2>In deze les</h2><span class="count" id="position"></span></div>
+      <div id="chapters" class="scroll"></div>
+    </section>
+  </aside>
+</main>
 <script>
-const lessons=[{"id": "overzicht", "title": "Overzicht · Cachet in één minuut", "chapters": [{"start": 0, "title": "⇧⌘Spatie  ·  Zoek in je fragmenten"}, {"start": 7.56, "title": "⌘N  ·  Maak een fragment"}, {"start": 13.12, "title": "Typ ;welkom in je tekstveld"}, {"start": 18.84, "title": "Vul in, bekijk en voeg in"}, {"start": 25.36, "title": ";ai  ·  Herschrijf geselecteerde tekst"}, {"start": 29.56, "title": "Kies per fragment een model"}, {"start": 36.16, "title": "⇧⌘V  ·  Vind eerdere kopieën"}, {"start": 40.6, "title": ";link  ·  Deel een schone link"}, {"start": 46.92, "title": "⌘,  ·  Pas Cachet aan"}], "captions": [{"start": 0.55, "end": 3.6599999999999997, "text": "Met Cachet typ je veelgebruikte\nteksten maar één keer."}, {"start": 3.91, "end": 7.42, "text": "Druk op Shift, Command en de\nspatiebalk om ze terug te vinden."}, {"start": 7.83, "end": 9.74, "text": "Maak bijvoorbeeld een welkomstbericht."}, {"start": 10.07, "end": 12.940000000000001, "text": "Je kunt je fragmenten altijd\naanpassen of verwijderen."}, {"start": 13.430000000000001, "end": 15.500000000000002, "text": "Zet automatisch vervangen aan."}, {"start": 15.510000000000002, "end": 18.86, "text": "Dan verschijnt je bericht zodra\nje puntkomma welkom typt."}, {"start": 18.95, "end": 21.18, "text": "Vul een naam in en bekijk het voorbeeld."}, {"start": 21.43, "end": 25.38, "text": "Cachet kan ook de datum,\nde tijd of je klembord invullen."}, {"start": 25.51, "end": 29.62, "text": "Selecteer een zin en laat een slim\nfragment die herschrijven of vertalen."}, {"start": 29.67, "end": 33.9, "text": "Koppel ChatGPT of gebruik een\nsleutel van OpenAI of Anthropic."}, {"start": 34.15, "end": 36.17999999999999, "text": "Je kiest per fragment het model."}, {"start": 36.309999999999995, "end": 38.07, "text": "Met de klembordgeschiedenis vind je de"}, {"start": 38.07, "end": 40.62, "text": "laatste twintig\ngekopieerde teksten terug."}, {"start": 40.709999999999994, "end": 43.9, "text": "De linkopschoner haalt\nreclamecodes uit een webadres."}, {"start": 44.15, "end": 46.94, "text": "Kopieer het resultaat\nof voeg het meteen in."}, {"start": 47.029999999999994, "end": 49.739999999999995, "text": "Kies je sneltoets,\nverberg het menubalksymbool"}, {"start": 49.83, "end": 51.9, "text": "of start Cachet bij het inloggen."}, {"start": 51.989999999999995, "end": 54.779999999999994, "text": "Cachet kan ook zelf op\nupdates controleren."}]}, {"id": "les-01", "title": "Je eerste fragment", "chapters": [{"start": 0, "title": "⇧⌘Spatie  ·  Open Cachet"}, {"start": 6.24, "title": "Zoek op titel of afkorting"}, {"start": 10.92, "title": "Vul je naam in en druk op Return"}, {"start": 16.4, "title": "⌘N  ·  Maak een eigen fragment"}, {"start": 22.52, "title": "⌘S  ·  Bewaar en probeer ;welkom"}], "captions": [{"start": 0.55, "end": 2.3000000000000003, "text": "Zet je cursor in een bericht."}, {"start": 2.55, "end": 6.140000000000001, "text": "Open Cachet met Shift,\nCommand en de spatiebalk."}, {"start": 6.47, "end": 8.22, "text": "Zoek naar Ondertekening."}, {"start": 8.47, "end": 10.860000000000001, "text": "Druk op Return om dit fragment te openen."}, {"start": 11.110000000000001, "end": 11.98, "text": "Typ je naam."}, {"start": 12.23, "end": 16.38, "text": "Controleer de ondertekening en druk op\nReturn om die in je bericht te zetten."}, {"start": 16.55, "end": 19.099999999999998, "text": "Met Command N maak je een eigen fragment."}, {"start": 19.35, "end": 22.58, "text": "Zet Naam tussen dubbele\naccolades voor een invulveld."}, {"start": 22.63, "end": 24.3, "text": "Bewaar met Command S."}, {"start": 24.63, "end": 26.830000000000002, "text": "Zoek je nieuwe fragment op de afkorting,"}, {"start": 26.830000000000002, "end": 29.9, "text": "of zet automatisch vervangen\naan in de instellingen."}]}, {"id": "les-02", "title": "Herschrijf een selectie", "chapters": [{"start": 0, "title": "⌘,  ·  Koppel eerst je AI-aanbieder"}, {"start": 8.0, "title": "Controleer je selectie en de opdracht"}, {"start": 15.84, "title": "Lees het antwoord  ·  Voorbeeld met testtekst"}, {"start": 21.28, "title": "⌘↩  ·  Vervang je selectie"}, {"start": 27.0, "title": "⌘E  ·  Kies een model per fragment"}], "captions": [{"start": 0.55, "end": 2.94, "text": "Koppel eerst een aanbieder\nin de instellingen."}, {"start": 3.2700000000000005, "end": 7.9, "text": "Selecteer een zin in je teksteditor en\nzoek in Cachet naar Tekst verbeteren."}, {"start": 8.23, "end": 10.3, "text": "Je selectie staat al in het tekstveld."}, {"start": 10.55, "end": 12.22, "text": "Lees ook de opdracht eronder."}, {"start": 12.55, "end": 15.82, "text": "Pas als je op Genereer klikt,\nwordt de tekst verstuurd."}, {"start": 15.99, "end": 18.22, "text": "Hier zie je een voorbeeld\nvan een kortere zin."}, {"start": 18.55, "end": 21.259999999999998, "text": "Klik in het antwoord om de\ntekst zelf nog te wijzigen."}, {"start": 21.43, "end": 23.02, "text": "Voeg bijvoorbeeld een bedankje toe."}, {"start": 23.35, "end": 27.02, "text": "Druk op Command Return om de\ngeselecteerde zin te vervangen."}, {"start": 27.11, "end": 30.3, "text": "Druk op Command E om een\nslim fragment te bewerken."}, {"start": 30.55, "end": 34.94, "text": "Kies een eigen model of kies Standaard\nom je algemene instelling te volgen."}]}, {"id": "les-03", "title": "Eerdere kopieën en schone links", "chapters": [{"start": 0, "title": "⇧⌘V  ·  Open de geschiedenis in Cachet"}, {"start": 8.24, "title": "Zoek een kopie en druk op Return"}, {"start": 14.92, "title": "Kopieer een link en zoek ;link"}, {"start": 18.92, "title": "Controleer de korte link"}, {"start": 24.36, "title": "↩  ·  Invoegen     ⌘↩  ·  Kopiëren"}], "captions": [{"start": 0.55, "end": 3.2600000000000002, "text": "Zet de klembordgeschiedenis\naan in de instellingen."}, {"start": 3.51, "end": 5.1000000000000005, "text": "Kopieer een paar teksten."}, {"start": 5.1899999999999995, "end": 8.14, "text": "Open Cachet en druk op Shift Command V."}, {"start": 8.47, "end": 10.22, "text": "Zoek bijvoorbeeld op planning."}, {"start": 10.47, "end": 12.420000000000002, "text": "Met Return voeg je de tekst in."}, {"start": 12.47, "end": 14.940000000000001, "text": "Met het prullenmandje\nwis je de geschiedenis."}, {"start": 15.030000000000001, "end": 18.939999999999998, "text": "Kopieer nu een link en zoek in\nCachet naar Link opschonen."}, {"start": 19.03, "end": 21.419999999999998, "text": "Cachet vult het adres van je klembord in."}, {"start": 21.51, "end": 24.3, "text": "Hieronder zie je de link\nzonder de reclamecode."}, {"start": 24.55, "end": 28.22, "text": "Bij dit Amazon-product blijven alleen\nde winkel en het productnummer over."}, {"start": 28.470000000000002, "end": 32.85999999999999, "text": "Druk op Return om in te voegen of\nCommand Return om te kopiëren."}]}]
+'use strict'
+const lessons=[{"id": "overzicht", "title": "Overzicht · Cachet in één minuut", "duration": 49.48, "chapters": [{"start": 0, "title": "⇧⌘Spatie  ·  Zoek in je fragmenten", "topic": "Fragmenten zoeken", "text": "Met Cachet typ je vaste teksten maar één keer. Zoek ze met Shift, Command en spatie.", "words": [[0.55, 0.71], [0.79, 1.19], [1.27, 1.43], [1.51, 1.59], [1.63, 1.91], [1.99, 2.31], [2.39, 2.63], [2.67, 2.79], [2.87, 3.59], [3.67, 3.83], [3.91, 3.99], [4.07, 4.15], [4.23, 4.63], [4.71, 5.11], [5.19, 5.27], [5.35, 6.11]]}, {"start": 6.24, "title": "⌘N  ·  Maak een fragment", "topic": "Maken, bewerken, verwijderen en herstellen", "text": "Maak een fragment, bewerk of verwijder het. Met Command Z draai je de wijziging terug.", "words": [[6.39, 6.55], [6.59, 6.63], [6.71, 7.51], [7.59, 7.99], [8.07, 8.15], [8.23, 8.63], [8.75, 9.27], [9.35, 9.43], [9.59, 9.75], [9.83, 10.15], [10.23, 10.47], [10.51, 10.55], [10.59, 10.63], [10.71, 11.11], [11.15, 11.79]]}, {"start": 11.92, "title": "Typ ;welkom in je tekstveld", "topic": "Afkortingen automatisch vervangen", "text": "Laat een afkorting automatisch vervangen.", "words": [[12.07, 12.23], [12.31, 12.39], [12.47, 12.95], [13.15, 13.59], [13.67, 14.47]]}, {"start": 14.48, "title": "Vul in, bekijk en voeg in", "topic": "Invulvelden en voorbeeld", "text": "Vul een naam in. Bekijk je tekst met de datum, tijd of inhoud van je klembord.", "words": [[14.51, 14.63], [14.71, 14.79], [14.83, 15.03], [15.11, 15.59], [15.83, 16.15], [16.23, 16.31], [16.39, 16.63], [16.71, 16.79], [16.83, 16.87], [16.95, 17.59], [17.697, 17.91], [17.99, 18.23], [18.35, 18.63], [18.71, 18.79], [18.83, 18.87], [18.95, 19.83]]}, {"start": 19.84, "title": ";ai  ·  Herschrijf geselecteerde tekst", "topic": "Geselecteerde tekst verbeteren", "text": "Een slim fragment kan je selectie herschrijven of vertalen.", "words": [[19.87, 19.99], [20.07, 20.23], [20.31, 20.79], [20.87, 20.95], [21.03, 21.11], [21.27, 21.51], [21.55, 22.23], [22.31, 22.39], [22.51, 23.43]]}, {"start": 23.44, "title": "Kies per fragment een model", "topic": "AI-aanbieder en model", "text": "Koppel ChatGPT, OpenAI of Anthropic. Kies per fragment een model.", "words": [[23.47, 23.75], [23.83, 24.79], [24.95, 25.51], [25.59, 25.67], [25.75, 26.55], [26.79, 27.03], [27.11, 27.19], [27.27, 27.75], [27.79, 27.83], [27.91, 28.39]]}, {"start": 28.64, "title": "⇧⌘V  ·  Vind eerdere kopieën", "topic": "Klembordgeschiedenis", "text": "Vind de laatste twintig kopieën terug.", "words": [[28.87, 29.03], [29.07, 29.11], [29.19, 29.59], [29.63, 29.91], [29.99, 30.31], [30.39, 31.11]]}, {"start": 31.12, "title": ";link  ·  Deel een schone link", "topic": "Links opschonen en invoegen", "text": "Schoon links op. Kopieer het resultaat of voeg het direct in.", "words": [[31.15, 31.43], [31.51, 31.75], [31.83, 32.07], [32.47, 32.87], [32.95, 33.03], [33.19, 33.67], [33.75, 33.91], [34.07, 34.23], [34.27, 34.31], [34.51, 34.71], [34.79, 35.03]]}, {"start": 35.28, "title": "⌘,  ·  Pas Cachet aan", "topic": "Voorkeuren en updates", "text": "Kies je taal, weergave en sneltoetsen. Regel het menubalksymbool, starten bij inloggen en updates.", "words": [[35.51, 35.67], [35.75, 35.83], [35.91, 36.39], [36.47, 37.11], [37.19, 37.27], [37.35, 38.23], [38.47, 38.79], [38.87, 38.95], [39.03, 40.23], [40.39, 40.63], [40.67, 40.71], [40.79, 41.27], [41.43, 41.51], [41.59, 42.35]]}, {"start": 42.44, "title": "Bekijk je verbruik en exporteer de kosten", "topic": "Verbruik en kosten exporteren", "text": "Bekijk je verbruik en exporteer de berekende kosten.", "words": [[42.55, 42.79], [42.87, 42.95], [43.03, 43.43], [43.59, 43.75], [43.83, 44.39], [44.43, 44.47], [44.577, 44.95], [45.03, 45.83]]}, {"start": 45.84, "title": "Over Cachet  ·  Lees de versiegeschiedenis", "topic": "Versiegeschiedenis", "text": "Onder Over Cachet lees je wat er nieuw is.", "words": [[45.87, 46.15], [46.31, 46.55], [46.63, 47.11], [47.27, 47.43], [47.51, 47.563], [47.617, 47.67], [47.71, 47.75], [47.83, 47.99], [48.11, 48.55]]}], "captions": [{"start": 0.55, "end": 3.67, "text": "Met Cachet typ je vaste\nteksten maar één keer."}, {"start": 3.67, "end": 6.26, "text": "Zoek ze met Shift, Command en spatie."}, {"start": 6.39, "end": 9.350000000000001, "text": "Maak een fragment,\nbewerk of verwijder het."}, {"start": 9.350000000000001, "end": 11.940000000000001, "text": "Met Command Z draai je\nde wijziging terug."}, {"start": 12.07, "end": 14.510000000000002, "text": "Laat een afkorting automatisch vervangen."}, {"start": 14.510000000000002, "end": 15.74, "text": "Vul een naam in."}, {"start": 15.83, "end": 19.87, "text": "Bekijk je tekst met de datum,\ntijd of inhoud van je klembord."}, {"start": 19.87, "end": 23.470000000000002, "text": "Een slim fragment kan je selectie\nherschrijven of vertalen."}, {"start": 23.470000000000002, "end": 26.7, "text": "Koppel ChatGPT, OpenAI of Anthropic."}, {"start": 26.79, "end": 28.54, "text": "Kies per fragment een model."}, {"start": 28.87, "end": 31.150000000000002, "text": "Vind de laatste twintig kopieën terug."}, {"start": 31.150000000000002, "end": 32.22, "text": "Schoon links op."}, {"start": 32.47, "end": 35.17999999999999, "text": "Kopieer het resultaat\nof voeg het direct in."}, {"start": 35.51, "end": 38.379999999999995, "text": "Kies je taal, weergave en sneltoetsen."}, {"start": 38.47, "end": 42.49999999999999, "text": "Regel het menubalksymbool,\nstarten bij inloggen en updates."}, {"start": 42.55, "end": 45.87, "text": "Bekijk je verbruik en\nexporteer de berekende kosten."}, {"start": 45.87, "end": 48.699999999999996, "text": "Onder Over Cachet lees\nje wat er nieuw is."}]}, {"id": "les-01", "title": "Je eerste fragment", "duration": 30.68, "chapters": [{"start": 0, "title": "⇧⌘Spatie  ·  Open Cachet", "topic": "Cachet openen", "text": "Zet je cursor in een bericht. Open Cachet met Shift, Command en de spatiebalk.", "words": [[0.55, 0.79], [0.87, 0.95], [1.15, 1.35], [1.43, 1.51], [1.55, 1.59], [1.67, 2.15], [2.55, 2.87], [2.91, 3.35], [3.43, 3.67], [3.75, 4.27], [4.39, 4.79], [5.03, 5.11], [5.15, 5.19], [5.27, 5.99]]}, {"start": 6.24, "title": "Zoek op titel of afkorting", "topic": "Zoeken op afkorting of titel", "text": "Zoek naar Ondertekening. Druk op Return om dit fragment te openen.", "words": [[6.47, 6.63], [6.71, 6.95], [7.19, 8.07], [8.47, 8.71], [8.75, 8.79], [8.87, 9.35], [9.43, 9.51], [9.59, 9.67], [9.87, 10.07], [10.15, 10.23], [10.35, 10.71]]}, {"start": 10.92, "title": "Vul je naam in en druk op Return", "topic": "Een naam invullen en invoegen", "text": "Typ je naam. Controleer de ondertekening en druk op Return om die in je bericht te zetten.", "words": [[11.11, 11.27], [11.31, 11.35], [11.43, 11.83], [12.23, 12.63], [12.67, 12.71], [12.79, 13.51], [13.59, 13.67], [13.75, 13.91], [13.99, 14.07], [14.31, 14.55], [14.63, 14.79], [14.87, 14.95], [14.99, 15.03], [15.11, 15.19], [15.27, 15.43], [15.51, 15.59], [15.67, 16.23]]}, {"start": 16.4, "title": "⌘N  ·  Maak een eigen fragment", "topic": "Een welkomstbericht maken", "text": "Met Command N maak je een eigen fragment. Zet Naam tussen dubbele accolades voor een invulveld.", "words": [[16.55, 16.71], [16.79, 17.11], [17.27, 17.51], [17.59, 17.75], [17.79, 17.83], [17.91, 17.99], [18.07, 18.31], [18.39, 18.95], [19.35, 19.59], [19.67, 19.99], [20.03, 20.31], [20.35, 20.55], [20.63, 21.19], [21.27, 21.35], [21.39, 21.43], [21.51, 22.43]]}, {"start": 22.52, "title": "⌘S  ·  Bewaar en probeer ;welkom", "topic": "Bewaren en automatisch vervangen", "text": "Bewaar met Command S. Zoek je nieuwe fragment op de afkorting, of zet automatisch vervangen aan in de instellingen.", "words": [[22.63, 23.03], [23.11, 23.19], [23.27, 23.67], [23.75, 24.15], [24.63, 24.79], [24.87, 24.95], [24.99, 25.19], [25.43, 25.67], [25.71, 25.75], [25.83, 25.91], [26.03, 26.71], [26.83, 26.95], [27.11, 27.35], [27.51, 27.91], [27.99, 28.39], [28.47, 28.63], [28.71, 28.79], [28.83, 28.87], [28.95, 29.75]]}], "captions": [{"start": 0.55, "end": 2.3000000000000003, "text": "Zet je cursor in een bericht."}, {"start": 2.55, "end": 6.140000000000001, "text": "Open Cachet met Shift,\nCommand en de spatiebalk."}, {"start": 6.47, "end": 8.22, "text": "Zoek naar Ondertekening."}, {"start": 8.47, "end": 10.860000000000001, "text": "Druk op Return om dit fragment te openen."}, {"start": 11.110000000000001, "end": 11.98, "text": "Typ je naam."}, {"start": 12.23, "end": 16.38, "text": "Controleer de ondertekening en druk op\nReturn om die in je bericht te zetten."}, {"start": 16.55, "end": 19.099999999999998, "text": "Met Command N maak je een eigen fragment."}, {"start": 19.35, "end": 22.58, "text": "Zet Naam tussen dubbele\naccolades voor een invulveld."}, {"start": 22.63, "end": 24.3, "text": "Bewaar met Command S."}, {"start": 24.63, "end": 26.830000000000002, "text": "Zoek je nieuwe fragment op de afkorting,"}, {"start": 26.830000000000002, "end": 29.9, "text": "of zet automatisch vervangen\naan in de instellingen."}]}, {"id": "les-02", "title": "Herschrijf een selectie", "duration": 35.72, "chapters": [{"start": 0, "title": "⌘,  ·  Koppel eerst je AI-aanbieder", "topic": "Een aanbieder koppelen en tekst selecteren", "text": "Koppel eerst een aanbieder in de instellingen. Selecteer een zin in je teksteditor en zoek in Cachet naar Tekst verbeteren.", "words": [[0.55, 0.87], [0.95, 1.19], [1.27, 1.35], [1.43, 1.91], [1.95, 1.99], [2.07, 2.11], [2.15, 2.79], [3.27, 3.75], [3.83, 3.91], [4.03, 4.15], [4.19, 4.23], [4.31, 4.39], [4.47, 5.19], [5.27, 5.43], [5.51, 5.67], [5.71, 5.75], [5.83, 6.23], [6.31, 6.47], [6.71, 6.95], [7.03, 7.75]]}, {"start": 8.0, "title": "Controleer je selectie en de opdracht", "topic": "De opdracht controleren en versturen", "text": "Je selectie staat al in het tekstveld. Lees ook de opdracht eronder. Pas als je op Genereer klikt, wordt de tekst verstuurd.", "words": [[8.23, 8.31], [8.39, 8.79], [8.87, 9.11], [9.19, 9.27], [9.31, 9.35], [9.43, 9.51], [9.59, 10.15], [10.55, 10.79], [10.87, 10.95], [11.03, 11.11], [11.19, 11.51], [11.59, 12.07], [12.55, 12.71], [12.79, 12.87], [12.91, 12.95], [13.03, 13.11], [13.19, 13.75], [13.79, 14.23], [14.31, 14.443], [14.497, 14.55], [14.63, 14.79], [14.87, 15.67]]}, {"start": 15.84, "title": "Lees het antwoord  ·  Voorbeeld met testtekst", "topic": "Het antwoord bewerken", "text": "Hier zie je een voorbeeld van een kortere zin. Klik in het antwoord om de tekst zelf nog te wijzigen.", "words": [[15.99, 16.15], [16.23, 16.31], [16.35, 16.39], [16.47, 16.55], [16.67, 17.03], [17.07, 17.11], [17.19, 17.35], [17.403, 17.67], [17.75, 18.07], [18.55, 18.71], [18.75, 18.79], [18.87, 18.95], [19.03, 19.43], [19.51, 19.59], [19.63, 19.67], [19.75, 19.99], [20.07, 20.31], [20.35, 20.47], [20.51, 20.55], [20.63, 21.11]]}, {"start": 21.28, "title": "⌘↩  ·  Vervang je selectie", "topic": "De selectie vervangen", "text": "Voeg bijvoorbeeld een bedankje toe. Druk op Command Return om de geselecteerde zin te vervangen.", "words": [[21.43, 21.59], [21.67, 22.07], [22.15, 22.23], [22.31, 22.63], [22.67, 22.87], [23.35, 23.59], [23.67, 23.75], [23.83, 24.23], [24.51, 24.79], [24.87, 24.95], [24.99, 25.03], [25.11, 25.75], [25.87, 25.99], [26.03, 26.07], [26.15, 26.87]]}, {"start": 27.0, "title": "⌘E  ·  Kies een model per fragment", "topic": "Het model per fragment kiezen", "text": "Druk op Command E om een slim fragment te bewerken. Kies een eigen model of kies Standaard om je algemene instelling te volgen.", "words": [[27.11, 27.27], [27.35, 27.43], [27.51, 27.91], [28.07, 28.39], [28.47, 28.63], [28.71, 28.79], [28.83, 29.03], [29.11, 29.43], [29.51, 29.59], [29.67, 30.15], [30.55, 30.71], [30.79, 30.87], [30.91, 31.11], [31.19, 31.59], [31.75, 31.91], [31.99, 32.15], [32.23, 32.71], [32.79, 32.87], [32.95, 33.03], [33.15, 33.51], [33.59, 33.99], [34.03, 34.07], [34.15, 34.79]]}], "captions": [{"start": 0.55, "end": 2.94, "text": "Koppel eerst een aanbieder\nin de instellingen."}, {"start": 3.2700000000000005, "end": 7.9, "text": "Selecteer een zin in je teksteditor en\nzoek in Cachet naar Tekst verbeteren."}, {"start": 8.23, "end": 10.3, "text": "Je selectie staat al in het tekstveld."}, {"start": 10.55, "end": 12.22, "text": "Lees ook de opdracht eronder."}, {"start": 12.55, "end": 15.82, "text": "Pas als je op Genereer klikt,\nwordt de tekst verstuurd."}, {"start": 15.99, "end": 18.22, "text": "Hier zie je een voorbeeld\nvan een kortere zin."}, {"start": 18.55, "end": 21.259999999999998, "text": "Klik in het antwoord om de\ntekst zelf nog te wijzigen."}, {"start": 21.43, "end": 23.02, "text": "Voeg bijvoorbeeld een bedankje toe."}, {"start": 23.35, "end": 27.02, "text": "Druk op Command Return om de\ngeselecteerde zin te vervangen."}, {"start": 27.11, "end": 30.3, "text": "Druk op Command E om een\nslim fragment te bewerken."}, {"start": 30.55, "end": 34.94, "text": "Kies een eigen model of kies Standaard\nom je algemene instelling te volgen."}]}, {"id": "les-03", "title": "Eerdere kopieën en schone links", "duration": 33.64, "chapters": [{"start": 0, "title": "⇧⌘V  ·  Open de geschiedenis in Cachet", "topic": "Klembordgeschiedenis inschakelen", "text": "Zet de klembordgeschiedenis aan in de instellingen. Kopieer een paar teksten. Open Cachet en druk op Shift Command V.", "words": [[0.55, 0.79], [0.83, 0.87], [0.95, 1.83], [1.91, 2.15], [2.23, 2.31], [2.35, 2.39], [2.47, 3.11], [3.51, 3.91], [3.99, 4.07], [4.123, 4.23], [4.31, 4.95], [5.19, 5.43], [5.51, 5.99], [6.07, 6.23], [6.27, 6.47], [6.55, 6.63], [6.71, 7.03], [7.11, 7.51], [7.67, 7.99]]}, {"start": 8.24, "title": "Zoek een kopie en druk op Return", "topic": "Kopieën terugvinden en wissen", "text": "Zoek bijvoorbeeld op planning. Met Return voeg je de tekst in. Met het prullenmandje wis je de geschiedenis.", "words": [[8.47, 8.63], [8.71, 9.11], [9.19, 9.35], [9.59, 10.07], [10.47, 10.55], [10.63, 11.11], [11.15, 11.35], [11.39, 11.43], [11.47, 11.51], [11.59, 11.83], [11.95, 12.27], [12.47, 12.63], [12.67, 12.71], [12.79, 13.35], [13.51, 13.75], [13.777, 13.803], [13.83, 13.91], [13.99, 14.79]]}, {"start": 14.92, "title": "Kopieer een link en zoek ;link", "topic": "Een link van je klembord openen", "text": "Kopieer nu een link en zoek in Cachet naar Link opschonen.", "words": [[15.03, 15.43], [15.51, 15.59], [15.67, 15.75], [15.91, 16.07], [16.23, 16.39], [16.47, 16.63], [16.67, 16.71], [16.79, 17.19], [17.27, 17.43], [17.67, 17.91], [17.99, 18.79]]}, {"start": 18.92, "title": "Controleer de korte link", "topic": "Tracking verwijderen", "text": "Cachet vult het adres van je klembord in. Hieronder zie je de link zonder de reclamecode.", "words": [[19.03, 19.43], [19.51, 19.67], [19.71, 19.75], [19.83, 20.15], [20.19, 20.23], [20.31, 20.39], [20.47, 20.79], [20.91, 21.27], [21.51, 22.07], [22.15, 22.23], [22.27, 22.31], [22.39, 22.47], [22.59, 22.71], [22.87, 23.19], [23.23, 23.27], [23.35, 24.15]]}, {"start": 24.36, "title": "↩  ·  Invoegen     ⌘↩  ·  Kopiëren", "topic": "Een Amazon-link kopiëren of invoegen", "text": "Bij dit Amazon-product blijven alleen de winkel en het productnummer over. Druk op Return om in te voegen of Command Return om te kopiëren.", "words": [[24.55, 24.63], [24.71, 24.87], [24.95, 25.67], [25.723, 25.99], [26.07, 26.23], [26.27, 26.31], [26.39, 26.79], [26.87, 26.95], [26.99, 27.03], [27.11, 27.67], [27.83, 28.07], [28.47, 28.71], [28.75, 28.79], [28.87, 29.35], [29.43, 29.51], [29.59, 29.67], [29.71, 29.75], [29.83, 30.15], [30.31, 30.47], [30.63, 30.95], [31.03, 31.51], [31.55, 31.59], [31.67, 31.71], [31.75, 32.71]]}], "captions": [{"start": 0.55, "end": 3.2600000000000002, "text": "Zet de klembordgeschiedenis\naan in de instellingen."}, {"start": 3.51, "end": 5.1000000000000005, "text": "Kopieer een paar teksten."}, {"start": 5.1899999999999995, "end": 8.14, "text": "Open Cachet en druk op Shift Command V."}, {"start": 8.47, "end": 10.22, "text": "Zoek bijvoorbeeld op planning."}, {"start": 10.47, "end": 12.420000000000002, "text": "Met Return voeg je de tekst in."}, {"start": 12.47, "end": 14.940000000000001, "text": "Met het prullenmandje\nwis je de geschiedenis."}, {"start": 15.030000000000001, "end": 18.939999999999998, "text": "Kopieer nu een link en zoek in\nCachet naar Link opschonen."}, {"start": 19.03, "end": 21.419999999999998, "text": "Cachet vult het adres van je klembord in."}, {"start": 21.51, "end": 24.3, "text": "Hieronder zie je de link\nzonder de reclamecode."}, {"start": 24.55, "end": 28.22, "text": "Bij dit Amazon-product blijven alleen\nde winkel en het productnummer over."}, {"start": 28.470000000000002, "end": 32.85999999999999, "text": "Druk op Return om in te voegen of\nCommand Return om te kopiëren."}]}, {"id": "les-04", "title": "Een eigen sneltoets instellen", "duration": 31.32, "chapters": [{"start": 0, "title": "⌘,  ·  Open de instellingen", "topic": "Taal en weergave kiezen", "text": "Open de instellingen met Command en de komma. Hier kies je ook de taal en de weergave. Klik bij Sneltoetsen op Wijzig.", "words": [[0.55, 0.79], [0.83, 0.87], [0.95, 1.51], [1.59, 1.67], [1.75, 2.23], [2.31, 2.39], [2.43, 2.47], [2.55, 2.95], [3.43, 3.59], [3.67, 3.83], [3.87, 3.91], [3.99, 4.07], [4.15, 4.23], [4.31, 4.55], [4.63, 4.71], [4.75, 4.79], [4.83, 5.71], [5.99, 6.15], [6.23, 6.31], [6.39, 7.03], [7.11, 7.27], [7.43, 8.31]]}, {"start": 8.48, "title": "Klik op de combinatie naast Open Cachet", "topic": "De sneltoets voor Cachet vinden", "text": "Bovenaan staat de sneltoets waarmee je Cachet in elke app opent. Klik op de combinatie naast Open Cachet.", "words": [[8.63, 9.11], [9.19, 9.35], [9.43, 9.51], [9.55, 10.07], [10.11, 10.31], [10.35, 10.39], [10.47, 10.87], [10.99, 11.11], [11.19, 11.43], [11.51, 11.67], [11.75, 12.23], [12.63, 12.79], [12.87, 12.95], [12.99, 13.03], [13.11, 13.67], [13.75, 13.99], [14.23, 14.55], [14.63, 15.35]]}, {"start": 15.48, "title": "Druk op de nieuwe combinatie", "topic": "Een combinatie opnemen", "text": "Druk bijvoorbeeld op Shift, Command en K. Met Escape breek je de opname af. Bij een conflict kun je een andere combinatie kiezen.", "words": [[15.59, 15.75], [15.83, 16.23], [16.31, 16.47], [16.63, 17.15], [17.27, 17.67], [17.91, 17.99], [18.07, 18.39], [18.95, 19.03], [19.11, 19.59], [19.67, 19.91], [19.937, 19.963], [19.99, 20.07], [20.15, 20.47], [20.63, 21.03], [21.27, 21.35], [21.39, 21.43], [21.55, 21.91], [21.99, 22.07], [22.11, 22.15], [22.23, 22.31], [22.39, 22.55], [22.63, 23.11], [23.19, 23.75]]}, {"start": 23.88, "title": "⇧⌘K  ·  Je nieuwe sneltoets", "topic": "De standaard herstellen", "text": "Je nieuwe sneltoets werkt meteen. Met het kruisje wis je hem. Met de ronde pijl herstel je de standaard.", "words": [[23.99, 24.07], [24.15, 24.31], [24.39, 24.95], [25.03, 25.19], [25.31, 25.99], [26.31, 26.39], [26.43, 26.47], [26.55, 26.95], [27.19, 27.35], [27.39, 27.43], [27.51, 27.75], [28.15, 28.23], [28.27, 28.31], [28.39, 28.55], [28.63, 28.87], [29.03, 29.43], [29.47, 29.51], [29.55, 29.59], [29.75, 30.39]]}], "captions": [{"start": 0.55, "end": 3.1, "text": "Open de instellingen met\nCommand en de komma."}, {"start": 3.4299999999999997, "end": 5.86, "text": "Hier kies je ook de taal en de weergave."}, {"start": 5.99, "end": 8.46, "text": "Klik bij Sneltoetsen op Wijzig."}, {"start": 8.63, "end": 12.38, "text": "Bovenaan staat de sneltoets waarmee\nje Cachet in elke app opent."}, {"start": 12.63, "end": 15.500000000000002, "text": "Klik op de combinatie naast Open Cachet."}, {"start": 15.59, "end": 18.54, "text": "Druk bijvoorbeeld op Shift, Command en K."}, {"start": 18.95, "end": 21.18, "text": "Met Escape breek je de opname af."}, {"start": 21.27, "end": 23.9, "text": "Bij een conflict kun je een\nandere combinatie kiezen."}, {"start": 23.990000000000002, "end": 26.14, "text": "Je nieuwe sneltoets werkt meteen."}, {"start": 26.310000000000002, "end": 27.9, "text": "Met het kruisje wis je hem."}, {"start": 28.150000000000002, "end": 30.54, "text": "Met de ronde pijl\nherstel je de standaard."}]}, {"id": "les-05", "title": "Je AI-gebruik bekijken", "duration": 37.88, "chapters": [{"start": 0, "title": "⌘,  ·  Slimme fragmenten → Gebruik en kosten", "topic": "Gebruik en kosten openen", "text": "Open de instellingen en ga naar Slimme fragmenten. Klik op Gebruik en kosten.", "words": [[0.55, 0.79], [0.87, 0.95], [1.11, 1.67], [1.75, 1.83], [1.91, 1.99], [2.07, 2.39], [2.55, 2.79], [2.87, 3.91], [3.95, 4.15], [4.23, 4.31], [4.55, 5.11], [5.15, 5.19], [5.35, 6.23]]}, {"start": 6.24, "title": "Kies een periode, aanbieder of model", "topic": "De periode en aanbieder kiezen", "text": "Kies een periode. Je kunt ook filteren op aanbieder, model of uitkomst. Hier zie je vier fictieve aanvragen.", "words": [[6.27, 6.39], [6.47, 6.55], [6.71, 7.59], [7.63, 7.67], [7.75, 7.91], [7.99, 8.07], [8.15, 8.55], [8.63, 8.87], [8.99, 9.59], [9.87, 10.15], [10.23, 10.47], [10.59, 11.51], [11.63, 11.75], [11.83, 11.91], [11.99, 12.07], [12.15, 12.31], [12.47, 12.95], [13.07, 14.07]]}, {"start": 14.12, "title": "Controleer voor hoeveel aanvragen de prijs bekend is", "topic": "Kosten en onbekende bedragen begrijpen", "text": "Cachet berekent kosten met de gemelde tokens en de bekende tarieven. Ontbreekt een tarief, dan blijft het bedrag onbekend. Controleer je factuur bij de aanbieder.", "words": [[14.15, 14.39], [14.47, 14.87], [14.977, 15.19], [15.27, 15.35], [15.39, 15.43], [15.51, 15.91], [16.15, 16.39], [16.47, 16.55], [16.577, 16.603], [16.63, 17.03], [17.11, 17.91], [17.99, 18.31], [18.35, 18.39], [18.47, 19.03], [19.11, 19.19], [19.27, 19.43], [19.47, 19.51], [19.59, 19.91], [19.99, 20.95], [21.03, 21.43], [21.47, 21.51], [21.59, 21.91], [21.99, 22.07], [22.11, 22.15], [22.23, 22.99]]}, {"start": 23.12, "title": "Klik op een aanvraag voor de berekening", "topic": "Een aanvraag bekijken", "text": "Groepeer de lijst bijvoorbeeld per model. Klik op een aanvraag om de berekening te bekijken. Je opdracht en het antwoord staan niet in dit overzicht.", "words": [[23.27, 23.67], [23.71, 23.75], [23.83, 24.23], [24.47, 24.95], [25.03, 25.19], [25.39, 25.67], [26.15, 26.31], [26.35, 26.39], [26.47, 26.55], [26.67, 27.11], [27.15, 27.19], [27.23, 27.27], [27.35, 27.75], [27.83, 27.91], [27.99, 28.87], [28.95, 29.03], [29.11, 29.51], [29.55, 29.59], [29.67, 29.75], [29.83, 30.15], [30.23, 30.47], [30.523, 30.63], [30.71, 30.79], [30.87, 30.95], [31.03, 31.79]]}, {"start": 31.88, "title": "Exporteer als CSV of JSON", "topic": "Het rapport exporteren", "text": "Klik op Exporteer. Kies het formaat en bewaar de gefilterde gegevens op je Mac.", "words": [[31.99, 32.15], [32.23, 32.39], [32.55, 33.27], [33.67, 33.83], [33.87, 33.91], [33.99, 34.47], [34.55, 34.63], [34.71, 34.95], [35.03, 35.11], [35.19, 35.59], [35.67, 36.15], [36.23, 36.31], [36.35, 36.39], [36.55, 36.95]]}], "captions": [{"start": 0.55, "end": 3.95, "text": "Open de instellingen en ga\nnaar Slimme fragmenten."}, {"start": 3.95, "end": 6.27, "text": "Klik op Gebruik en kosten."}, {"start": 6.27, "end": 7.63, "text": "Kies een periode."}, {"start": 7.63, "end": 11.63, "text": "Je kunt ook filteren op aanbieder,\nmodel of uitkomst."}, {"start": 11.63, "end": 14.15, "text": "Hier zie je vier fictieve aanvragen."}, {"start": 14.15, "end": 17.990000000000002, "text": "Cachet berekent kosten met de gemelde\ntokens en de bekende tarieven."}, {"start": 17.990000000000002, "end": 21.03, "text": "Ontbreekt een tarief,\ndan blijft het bedrag onbekend."}, {"start": 21.03, "end": 23.14, "text": "Controleer je factuur bij de aanbieder."}, {"start": 23.27, "end": 25.82, "text": "Groepeer de lijst bijvoorbeeld per model."}, {"start": 26.150000000000002, "end": 28.95, "text": "Klik op een aanvraag om de\nberekening te bekijken."}, {"start": 28.95, "end": 31.939999999999998, "text": "Je opdracht en het antwoord\nstaan niet in dit overzicht."}, {"start": 31.990000000000002, "end": 33.419999999999995, "text": "Klik op Exporteer."}, {"start": 33.669999999999995, "end": 37.099999999999994, "text": "Kies het formaat en bewaar de\ngefilterde gegevens op je Mac."}]}]
 const get=id=>document.getElementById(id)
 const nav=document.querySelector('nav')
+const menu=document.querySelector('select')
+const transcript=get('transcript')
+const follow=get('follow')
+const chapters=get('chapters')
 // Use the release page for local files and when GitHub limits requests.
 async function linkLatestApp(){
  const link=get('app-download')
@@ -47,45 +319,507 @@ async function linkLatestApp(){
  }catch{/* Keep the release page as the fallback. */}
 }
 linkLatestApp()
-const timestamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-function row(element,key,text){
- const node=document.createElement(element),label=document.createElement('span')
- label.textContent=key
- node.append(label,document.createTextNode(text))
- return node
+
+function timestamp(seconds) {
+  const t = Math.floor(seconds)
+  return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
 }
-lessons.forEach((lesson,i)=>{
- const link=row('a',String(i+1).padStart(2,'0'),lesson.title)
- link.href='#'+lesson.id
- nav.append(link)
+function element(tag, className = '', text = '') {
+  const node = document.createElement(tag)
+  node.className = className
+  node.textContent = text
+  return node
+}
+function lastStarted(items, time) {
+  let lo = 0, hi = items.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    // Media seeks can round a chapter boundary down by a microsecond.
+    if (items[mid].start <= time + 0.000002) lo = mid + 1
+    else hi = mid
+  }
+  return lo - 1
+}
+
+// Only scroll the requested panel. The page and video stay in place.
+function reveal(panel, target, immediate) {
+  if (!target || !panel.clientHeight || panel.scrollHeight <= panel.clientHeight) return
+  const box = panel.getBoundingClientRect()
+  const rect = target.getBoundingClientRect()
+  const margin = Math.min(24, box.height / 6)
+  if (rect.top >= box.top + margin && rect.bottom <= box.bottom - margin) return
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  panel.scrollTo({
+    top: panel.scrollTop + rect.top - box.top - (box.height - rect.height) * 0.43,
+    behavior: immediate || reduced ? 'instant' : 'smooth'
+  })
+}
+
+get('total').textContent = timestamp(Math.round(lessons.reduce((sum, item) => sum + item.duration, 0)))
+lessons.forEach((lesson, i) => {
+  const link = element('a')
+  link.href = '#' + lesson.id
+  const number = element('span', 'number', String(i + 1).padStart(2, '0'))
+  number.setAttribute('aria-hidden', 'true')
+  const label = lesson.title.startsWith('Overzicht · ') ? 'Overzicht' : lesson.title
+  link.append(number, element('span', '', label), element('time', '', timestamp(Math.round(lesson.duration))))
+  nav.append(link)
+  menu.add(new Option((i + 1) + '. ' + label + '  ·  ' + timestamp(Math.round(lesson.duration)), lesson.id))
 })
-function change(){
- const lesson=lessons.find(x=>x.id===location.hash.slice(1))||lessons[0]
- for(const a of nav.children){if(a.hash==='#'+lesson.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- document.querySelector('video')?.pause()
- const v=document.createElement('video')
- v.controls=true
- v.playsInline=true
- v.preload='auto'
- v.src=lesson.id+'.mp4'
- get('player').replaceChildren(v)
- const track=v.addTextTrack('captions','Nederlands','nl')
- for(const c of lesson.captions)track.addCue(new VTTCue(c.start,c.end,c.text))
- track.mode='disabled'
- get('title').textContent=lesson.title
- get('download').href=v.src
- get('subtitles').href=lesson.id+'.srt'
- get('chapters').replaceChildren()
- for(const c of lesson.chapters){
-   const b=row('button',timestamp(c.start),c.title)
-   b.onclick=()=>{v.currentTime=c.start;v.play().catch(err=>{if(err.name!=='AbortError')console.warn(err.name)})}
-   get('chapters').append(b)
- }
- const key='video:'+document.title+':'+lesson.id
- v.onloadedmetadata=()=>{try{const pos=Number(localStorage.getItem(key));if(pos>1&&pos<v.duration-2)v.currentTime=pos}catch{}}
- v.onpause=()=>{try{localStorage.setItem(key,String(v.ended?0:v.currentTime))}catch{}}
+menu.onchange = () => { location.hash = menu.value }
+
+const segmenter = new Intl.Segmenter('nl', {granularity: 'sentence'})
+// Preserve original token boundaries so matching on normalized text still seeks to the recording.
+function normalize(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}|['’]/gu, '')
+    .replace(/[\s.,!?;:…"“”()-]+/gu, ' ').trim()
 }
-window.addEventListener('hashchange',change)
+function indexText(text) {
+  const tokens = []
+  let key = ''
+  for (const match of text.matchAll(/\S+/gu)) {
+    const part = normalize(match[0])
+    if (key && part) key += ' '
+    tokens.push({start: match.index, end: match.index + match[0].length, offset: key.length})
+    key += part
+  }
+  return {text, tokens, key}
+}
+const library = lessons.map(lesson => ({
+  lesson, title: indexText(lesson.title),
+  steps: lesson.chapters.map(step => ({step, heading: indexText(step.title), topic: indexText(step.topic), speech: indexText(step.text)}))
+}))
+function matchText(entry, term) {
+  const offset = entry.key.indexOf(term)
+  if (offset < 0) return null
+  const i = entry.tokens.findLastIndex(token => token.offset <= offset)
+  const j = entry.tokens.findLastIndex(token => token.offset < offset + term.length)
+  // Prefer one complete sentence over a fragment of the preceding or following one.
+  const start = entry.tokens[i].start, end = entry.tokens[j].end
+  const segments = segmenter.segment(entry.text)
+  const from = segments.containing(start).index
+  const final = segments.containing(end - 1)
+  const until = final.index + final.segment.trimEnd().length
+  const left = Math.max(from, entry.tokens[Math.max(0, i - 12)].start)
+  const right = Math.min(until, entry.tokens[Math.min(entry.tokens.length - 1, j + 12)].end)
+  const snippet = element('span')
+  snippet.append(
+    (left > from ? '… ' : '') + entry.text.slice(left, start),
+    element('mark', '', entry.text.slice(start, end)),
+    entry.text.slice(end, right) + (right < until ? ' …' : '')
+  )
+  return {i, snippet}
+}
+const dialog = get('search'), query = get('query'), hits = get('hits')
+let selected = -1
+function selectHit(index) {
+  hits.children[selected]?.setAttribute('aria-selected', 'false')
+  selected = index
+  const hit = hits.children[index]
+  if (!hit) return query.removeAttribute('aria-activedescendant')
+  hit.setAttribute('aria-selected', 'true')
+  query.setAttribute('aria-activedescendant', hit.id)
+  reveal(hits, hit, true)
+}
+// Only resolve known lessons and numeric seconds. A pasted URL never navigates away.
+function destination(fragment) {
+  const match = /^#([^?]+)(?:\?t=(\d+(?:\.\d+)?))?$/.exec(fragment)
+  if (!match) return null
+  const lesson = lessons.find(item => item.id === match[1])
+  if (!lesson) return null
+  const seconds = Number(match[2])
+  return {lesson, seconds: seconds >= 0 && seconds < lesson.duration ? seconds : null}
+}
+function fragment(lesson, seconds) {
+  return '#' + lesson.id + '?t=' + Number(seconds.toFixed(3))
+}
+function openPanel(panel) {
+  const video = document.querySelector('video')
+  const resume = !video.paused
+  video.pause()
+  panel.returnValue = ''
+  panel.showModal()
+  panel.addEventListener('close', () => {
+    if (resume && panel.returnValue !== 'navigate' && video.isConnected) video.play().catch(() => {})
+  }, {once: true})
+}
+for (const panel of document.querySelectorAll('dialog')) {
+  panel.querySelector('.close').onclick = () => panel.close()
+  panel.onclick = event => {
+    if (event.target !== panel) return
+    const box = panel.getBoundingClientRect()
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) panel.close()
+  }
+}
+function visit(panel, lesson, seconds) {
+  panel.close('navigate')
+  const hash = fragment(lesson, seconds)
+  if (location.hash !== hash) location.hash = hash
+  // Seek inside the click gesture so playback works on mobile too.
+  handledHash = location.hash
+  if (activeLesson !== lesson.id) change()
+  playResult(seconds)
+}
+
+const contents = get('contents')
+const catalog = get('catalog')
+const stepCount = lessons.reduce((count, lesson) => count + lesson.chapters.length, 0)
+get('stats').textContent = [
+  lessons.length === 1 ? '1 les' : lessons.length + ' lessen',
+  stepCount === 1 ? '1 hoofdstuk' : stepCount + ' hoofdstukken',
+  get('total').textContent
+].join('  ·  ')
+function catalogLink(lesson, seconds, className) {
+  const link = element('a', className)
+  link.href = fragment(lesson, seconds)
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return
+    event.preventDefault()
+    visit(contents, lesson, seconds)
+  }
+  return link
+}
+lessons.forEach((lesson, i) => {
+  const section = element('section')
+  const heading = element('h3')
+  const link = catalogLink(lesson, 0, 'course')
+  link.append(element('span', 'number', String(i + 1).padStart(2, '0')),
+    element('span', '', lesson.title.replace(/^Overzicht · /, '')),
+    element('time', '', timestamp(Math.round(lesson.duration))))
+  heading.append(link)
+  const list = element('div', 'topics')
+  for (const step of lesson.chapters) {
+    const topic = catalogLink(lesson, step.start, 'topic')
+    topic.append(element('time', '', timestamp(step.start)), element('span', '', step.topic))
+    list.append(topic)
+  }
+  section.append(heading, list)
+  catalog.append(section)
+})
+get('browse').onclick = () => {
+  const i = lessons.findIndex(lesson => lesson.id === activeLesson)
+  const current = Math.max(0, lastStarted(lessons[i].chapters, document.querySelector('video').currentTime))
+  for (const node of catalog.querySelectorAll('[aria-current]')) node.removeAttribute('aria-current')
+  const section = catalog.children[i]
+  section.querySelector('.course').setAttribute('aria-current', 'page')
+  section.querySelectorAll('.topic')[current].setAttribute('aria-current', 'step')
+  openPanel(contents)
+  catalog.scrollTop = 0
+}
+
+const permalink = get('permalink')
+get('share').onclick = () => {
+  openPanel(get('sharing'))
+  const video = document.querySelector('video')
+  const lesson = lessons.find(item => item.id === activeLesson)
+  const seconds = Math.min(video.currentTime, lesson.duration - .001)
+  const step = lesson.chapters[Math.max(0, lastStarted(lesson.chapters, seconds))]
+  const code = fragment(lesson, seconds)
+  const local = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  get('moment').textContent = lesson.title
+  get('where').replaceChildren(element('time', '', timestamp(seconds)), element('span', '', step.topic))
+  permalink.value = local ? code : location.origin + location.pathname + code
+  get('share-note').textContent = local
+    ? 'Deel deze tijdcode met iemand die de lessen ook heeft. Plak de code in Zoeken en druk op Enter.'
+    : 'De link opent deze les op het gekozen moment.'
+  get('copy-status').textContent = ''
+}
+permalink.onclick = () => permalink.select()
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(permalink.value)
+    get('copy-status').textContent = 'Gekopieerd'
+  } catch {
+    permalink.focus()
+    permalink.select()
+    get('copy-status').textContent = 'Kopieer de geselecteerde tekst via het menu van je browser.'
+  }
+}
+
+function renderHits() {
+  const term = normalize(query.value)
+  hits.replaceChildren()
+  function add(lesson, seconds, snippet) {
+    const row = element('div', 'hit')
+    row.id = 'hit-' + hits.childElementCount
+    row.setAttribute('role', 'option')
+    row.setAttribute('aria-selected', 'false')
+    row.append(element('strong', '', lesson.title), element('time', '', timestamp(seconds)))
+    if (snippet) row.append(snippet)
+    row.onclick = () => visit(dialog, lesson, seconds)
+    hits.append(row)
+  }
+  const pasted = destination(query.value.trim().replace(/^https?:\/\/[^#]+/, ''))
+  if (pasted && pasted.seconds !== null) {
+    const {lesson, seconds} = pasted
+    const step = lesson.chapters[Math.max(0, lastStarted(lesson.chapters, seconds))]
+    add(lesson, seconds, element('span', '', step.topic))
+  } else for (const {lesson, title, steps} of library) {
+    if (!term) {
+      if (!query.value.trim()) add(lesson, 0)
+      continue
+    }
+    const before = hits.childElementCount
+    for (const {step, speech, heading, topic} of steps) {
+      const match = matchText(speech, term)
+      const result = match || matchText(heading, term) || matchText(topic, term)
+      if (result) add(lesson, match ? step.words[match.i]?.[0] ?? step.start : step.start, result.snippet)
+    }
+    if (hits.childElementCount === before && title.key.includes(term)) add(lesson, 0)
+  }
+  const count = hits.childElementCount
+  get('summary').textContent = !query.value.trim() ? 'Alle lessen'
+    : !count ? 'Geen resultaten. Probeer een ander woord.'
+    : count === 1 ? '1 resultaat' : count + ' resultaten'
+  hits.scrollTop = 0
+  selectHit(count ? 0 : -1)
+}
+get('find').onclick = () => {
+  openPanel(dialog)
+  query.focus()
+  query.select()
+  renderHits()
+}
+document.addEventListener('keydown', event => {
+  if (document.querySelector('dialog[open]') || event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return
+  if (event.key === '/') {
+    event.preventDefault()
+    get('find').click()
+  }
+})
+query.oninput = renderHits
+query.onkeydown = event => {
+  if (event.isComposing || !hits.childElementCount) return
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    hits.children[selected].click()
+  } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault()
+    const n = hits.childElementCount
+    selectHit((selected + (event.key === 'ArrowDown' ? 1 : -1) + n) % n)
+  }
+}
+
+let activeLesson, handledHash, playResult, closeLesson = () => {}
+function change() {
+  closeLesson()
+  handledHash = location.hash
+  const {lesson, seconds} = destination(handledHash) || {lesson: lessons[0], seconds: null}
+  const number = lessons.indexOf(lesson)
+  const controller = new AbortController()
+  const {signal} = controller
+  const video = element('video')
+  const storageKey = 'video:' + document.title + ':' + lesson.id
+  let animation = 0, currentChapter = -1, currentWord = -1, restored = false
+  let currentSentence
+  let following = true
+  const words = []
+  const lines = []
+
+  function save() {
+    if (!restored) return
+    try { localStorage.setItem(storageKey, String(video.ended ? 0 : video.currentTime)) } catch {}
+  }
+  closeLesson = () => {
+    save()
+    controller.abort()
+    cancelAnimationFrame(animation)
+    video.pause()
+    video.removeAttribute('src')
+    video.load()
+  }
+
+  activeLesson = menu.value = lesson.id
+  for (const [i, link] of Array.from(nav.children).entries()) {
+    if (i === number) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+    link.firstChild.textContent = String(i + 1).padStart(2, '0')
+  }
+  nav.children[number].firstChild.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>'
+  reveal(nav, nav.children[number], true)
+  get('title').textContent = lesson.title.replace(/^Overzicht · /, '')
+  get('download').href = lesson.id + '.mp4'
+  get('subtitles').href = lesson.id + '.srt'
+  get('text-file').href = lesson.id + '.txt'
+  video.controls = true
+  video.playsInline = true
+  video.preload = 'auto'
+  video.setAttribute('aria-label', lesson.title)
+  get('player').replaceChildren(video)
+  const track = video.addTextTrack('captions', 'Nederlands', 'nl')
+  for (const c of lesson.captions) track.addCue(new VTTCue(c.start, c.end, c.text))
+  track.mode = 'disabled'
+
+  function jump(seconds) {
+    // A user seek takes precedence over a saved position, even before metadata loads.
+    restored = true
+    video.currentTime = seconds
+    video.play().catch(error => { if (error.name !== 'AbortError') console.warn(error.name) })
+  }
+  playResult = seconds => {
+    setFollowing(true)
+    jump(seconds)
+    video.focus({preventScroll: true})
+    video.scrollIntoView({block: 'nearest'})
+  }
+  function readingPosition() {
+    const previous = words[lastStarted(words, video.currentTime)]
+    if (previous && lines[currentChapter]?.contains(previous.node)) return previous.node
+    return lines[currentChapter]?.querySelector('.jump')
+  }
+  function setFollowing(on) {
+    following = on
+    follow.setAttribute('aria-checked', String(on))
+    if (on) reveal(transcript, readingPosition(), true)
+  }
+  chapters.replaceChildren()
+  transcript.replaceChildren()
+  transcript.scrollTop = chapters.scrollTop = 0
+  follow.setAttribute('aria-checked', 'true')
+
+  lesson.chapters.forEach((step, index) => {
+    const chapter = element('button', 'chapter')
+    chapter.append(element('time', '', timestamp(step.start)), element('span', '', step.title))
+    chapter.onclick = () => {
+      jump(step.start)
+      if (video.getBoundingClientRect().top < 0 && matchMedia('(max-width: 900px)').matches) {
+        video.scrollIntoView({block: 'start'})
+      }
+    }
+    chapters.append(chapter)
+
+    const line = element('div', 'line')
+    const stamp = element('button', 'jump', timestamp(step.start))
+    stamp.setAttribute('aria-label', 'Naar ' + step.title + ' op ' + stamp.textContent)
+    stamp.onclick = () => jump(step.start)
+    const paragraph = element('p')
+    if (!step.words.length) paragraph.textContent = step.text
+    else {
+      let i = 0
+      for (const {segment} of segmenter.segment(step.text)) {
+        const sentence = element('span', 'sentence')
+        const content = segment.trimEnd()
+        for (const part of content.split(/(\s+)/u)) {
+          if (!part.trim()) { sentence.append(part); continue }
+          const [start, end] = step.words[i++]
+          const node = element('span', 'word', part)
+          node.dataset.index = words.length
+          node.setAttribute('role', 'button')
+          node.tabIndex = i === 1 ? 0 : -1
+          sentence.append(node)
+          words.push({start, end, node, sentence})
+        }
+        paragraph.append(sentence, segment.slice(content.length))
+      }
+    }
+    line.append(stamp, paragraph)
+    lines.push(line)
+    transcript.append(line)
+  })
+
+  follow.onclick = () => setFollowing(!following)
+  transcript.onclick = event => {
+    const node = event.target.closest('.word')
+    if (!node || !getSelection().isCollapsed) return
+    jump(words[node.dataset.index].start)
+  }
+  transcript.onkeydown = event => {
+    const i = Number(event.target.dataset.index)
+    if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) setFollowing(false)
+    if (!Number.isInteger(i)) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      jump(words[i].start)
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      const next = words[i + (event.key === 'ArrowLeft' ? -1 : 1)]
+      if (next) {
+        setFollowing(false)
+        next.node.focus({preventScroll: true})
+        reveal(transcript, next.node, true)
+      }
+    }
+  }
+
+  // User-initiated scrolling pauses following, without mistaking our own scrolling for input.
+  function manual() {
+    if (following && transcript.scrollHeight > transcript.clientHeight) {
+      transcript.scrollTo({top: transcript.scrollTop, behavior: 'instant'})
+      setFollowing(false)
+    }
+  }
+  transcript.addEventListener('wheel', event => { if (event.deltaY) manual() }, {passive: true, signal})
+  transcript.addEventListener('touchmove', manual, {passive: true, signal})
+  transcript.onpointerdown = event => {
+    if (event.clientX - transcript.getBoundingClientRect().left >= transcript.clientWidth) manual()
+  }
+
+  function sync(force = false) {
+    const t = video.currentTime
+    const chapter = Math.max(0, lastStarted(lesson.chapters, t))
+    if (chapter !== currentChapter) {
+      lines[currentChapter]?.classList.remove('current')
+      chapters.children[currentChapter]?.removeAttribute('aria-current')
+      currentChapter = chapter
+      lines[chapter].classList.add('current')
+      chapters.children[chapter].setAttribute('aria-current', 'step')
+      get('position').textContent = (chapter + 1) + ' / ' + lines.length
+      reveal(chapters, chapters.children[chapter], force)
+      if (following && !words.length) reveal(transcript, lines[chapter], force)
+    }
+    const candidate = lastStarted(words, t)
+    const word = words[candidate]
+    // Bridge tiny gaps between words without lighting a word early or filling longer pauses.
+    const next = words[candidate + 1]
+    const active = word && (t < word.end || next && next.start - word.end <= 0.12) ? candidate : -1
+    // Keep the sentence steady during pauses between its words.
+    const sentence = word && (active >= 0 || next?.sentence === word.sentence) ? word.sentence : null
+    if (currentSentence !== sentence) {
+      currentSentence?.classList.remove('reading-now')
+      currentSentence = sentence
+      sentence?.classList.add('reading-now')
+    }
+    if (active !== currentWord || force) {
+      words[currentWord]?.node.classList.remove('spoken')
+      currentWord = active
+      words[active]?.node.classList.add('spoken')
+      if (following && (active >= 0 || force)) {
+        reveal(transcript, words[active]?.node || readingPosition(), force)
+      }
+    }
+  }
+  function tick() {
+    sync()
+    if (!video.paused && !video.ended) animation = requestAnimationFrame(tick)
+  }
+  video.addEventListener('loadedmetadata', () => {
+    if (!restored) {
+      if (seconds !== null) video.currentTime = seconds
+      else {
+        try {
+          const pos = Number(localStorage.getItem(storageKey))
+          if (pos > 1 && pos < video.duration - 2) video.currentTime = pos
+        } catch {}
+      }
+      restored = true
+    }
+    sync(true)
+  }, {signal})
+  video.addEventListener('playing', () => { cancelAnimationFrame(animation); tick() }, {signal})
+  video.addEventListener('pause', () => { cancelAnimationFrame(animation); sync(); save() }, {signal})
+  video.addEventListener('ended', () => { sync(); save() }, {signal})
+  video.addEventListener('timeupdate', () => sync(), {signal})
+  for (const event of ['seeking','seeked']) video.addEventListener(event, () => sync(true), {signal})
+  window.addEventListener('resize', () => sync(true), {signal})
+  window.addEventListener('pagehide', save, {signal})
+  video.src = lesson.id + '.mp4'
+  sync(true)
+}
+window.addEventListener('hashchange', () => {
+  if (handledHash !== location.hash) change()
+})
 change()
 </script>
+</body>
 </html>

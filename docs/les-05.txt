@@ -1,0 +1,9 @@
+Open de instellingen en ga naar Slimme fragmenten. Klik op Gebruik en kosten.
+
+Kies een periode. Je kunt ook filteren op aanbieder, model of uitkomst. Hier zie je vier fictieve aanvragen.
+
+Cachet berekent kosten met de gemelde tokens en de bekende tarieven. Ontbreekt een tarief, dan blijft het bedrag onbekend. Controleer je factuur bij de aanbieder.
+
+Groepeer de lijst bijvoorbeeld per model. Klik op een aanvraag om de berekening te bekijken. Je opdracht en het antwoord staan niet in dit overzicht.
+
+Klik op Exporteer. Kies het formaat en bewaar de gefilterde gegevens op je Mac.

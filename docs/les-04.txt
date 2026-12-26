@@ -1,0 +1,7 @@
+Open de instellingen met Command en de komma. Hier kies je ook de taal en de weergave. Klik bij Sneltoetsen op Wijzig.
+
+Bovenaan staat de sneltoets waarmee je Cachet in elke app opent. Klik op de combinatie naast Open Cachet.
+
+Druk bijvoorbeeld op Shift, Command en K. Met Escape breek je de opname af. Bij een conflict kun je een andere combinatie kiezen.
+
+Je nieuwe sneltoets werkt meteen. Met het kruisje wis je hem. Met de ronde pijl herstel je de standaard.

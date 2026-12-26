@@ -2,7 +2,7 @@
 
 Bewaar teksten die je vaak gebruikt. Druk in een tekstveld op **⇧⌘Spatie**, zoek een fragment en druk op Return.
 
-[Download Cachet voor Mac](https://github.com/daanvanhasselt/cachet-releases/releases/latest) · [Bekijk Cachet in één minuut en volg de drie lessen](https://daanvanhasselt.github.io/cachet-releases/)
+[Download Cachet voor Mac](https://github.com/daanvanhasselt/cachet-releases/releases/latest) · [Bekijk Cachet in één minuut en volg de vijf lessen](https://daanvanhasselt.github.io/cachet-releases/)
 
 ## Installeren
 
@@ -12,6 +12,8 @@ Bewaar teksten die je vaak gebruikt. Druk in een tekstveld op **⇧⌘Spatie**, 
 
 Cachet werkt op Apple Silicon en Intel. In de instellingen (⌘,) kies je of Cachet bij het inloggen start, of het symbool in de menubalk staat en of je automatisch op updates wilt controleren. Je kiest zelf wanneer je een update installeert.
 
+Cachet volgt standaard de taal en weergave van je Mac. In de instellingen kies je ook zelf Engels of Nederlands, licht of donker en je eigen sneltoetsen. Gebruik ⌘Z of ⇧⌘Z in het lege zoekveld om fragmentwijzigingen te herstellen. Via **… → Over Cachet** lees je de versiegeschiedenis offline.
+
 ## Probeer het
 
 - Zoek **Ondertekening** en vul je naam in.
@@ -19,3 +21,7 @@ Cachet werkt op Apple Silicon en Intel. In de instellingen (⌘,) kies je of Cac
 - Selecteer tekst en zoek **Tekst verbeteren**. Slimme fragmenten vereisen een gekoppeld account. Genereren stuurt je ingevulde opdracht naar die aanbieder en kan kosten met zich meebrengen.
 
 Je fragmenten staan lokaal. De optionele klembordgeschiedenis bewaart maximaal twintig teksten in het geheugen. Schakel deze uit om de lijst te wissen.
+
+Onder **Instellingen → Slimme fragmenten → Gebruik en kosten** vind je het filterbare overzicht met CSV- en JSON-export. De bedragen zijn berekend uit gemelde tokens en standaardtarieven. Bij onbekende tarieven en ChatGPT-abonnementen blijft het bedrag onbekend. Kijk bij je aanbieder voor de factuur.
+
+Cachet bewaart aanvraagmetadata lokaal in `~/Library/Application Support/Cachet/Usage/` totdat je ze zelf verwijdert met de app gesloten. Het overzicht bevat geen opdrachten, antwoorden of sleutels. De app verstuurt geen diagnostische gegevens of statistieken.

@@ -2,7 +2,7 @@
 
 Bewaar teksten die je vaak gebruikt. Druk in een tekstveld op **⇧⌘Spatie**, zoek een fragment en druk op Return.
 
-[Download Cachet voor Mac](https://github.com/daanvanhasselt/cachet-releases/releases/latest) · [Bekijk Cachet in één minuut en volg de vijf lessen](https://daanvanhasselt.github.io/cachet-releases/)
+[Download Cachet voor Mac](https://github.com/daanvanhasselt/cachet-releases/releases/latest) · [Bekijk Cachet in één minuut en volg de zes lessen](https://daanvanhasselt.github.io/cachet-releases/)
 
 ## Installeren
 
@@ -24,4 +24,8 @@ Je fragmenten staan lokaal. De optionele klembordgeschiedenis bewaart maximaal t
 
 Onder **Instellingen → Slimme fragmenten → Gebruik en kosten** vind je het filterbare overzicht met CSV- en JSON-export. De bedragen zijn berekend uit gemelde tokens en standaardtarieven. Bij onbekende tarieven en ChatGPT-abonnementen blijft het bedrag onbekend. Kijk bij je aanbieder voor de factuur.
 
-Cachet bewaart aanvraagmetadata lokaal in `~/Library/Application Support/Cachet/Usage/` totdat je ze zelf verwijdert met de app gesloten. Het overzicht bevat geen opdrachten, antwoorden of sleutels. De app verstuurt geen diagnostische gegevens of statistieken.
+Cachet bewaart aanvraagmetadata lokaal in `~/Library/Application Support/Cachet/Usage/` totdat je ze zelf verwijdert met de app gesloten. Het overzicht bevat geen opdrachten, antwoorden of sleutels. Technische gegevens delen staat standaard uit.
+
+Via **Instellingen → Diagnostiek en hulp** kun je vanaf versie 0.3.0 kiezen voor diagnostiek via Coulisse. De maker ontvangt dan foutcodes, crashlocaties, functiegebruik, prestaties en systeemversie. Een willekeurige installatiecode koppelt sessies. De metingen bevatten geen fragmenten, klembord of AI-teksten. Uitzetten stopt het delen en wist de wachtrij.
+
+Je kunt ook zelf feedback schrijven, een rapport controleren en versturen of livehulp starten. Een medewerker ontvangt pas na je bevestiging nieuwe technische meldingen. Sluit het venster om te stoppen.

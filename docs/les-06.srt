@@ -1,0 +1,84 @@
+1
+00:00:00,550 --> 00:00:03,340
+Stel dat het bewaren van
+een fragment mislukt.
+
+2
+00:00:03,430 --> 00:00:08,580
+Open de instellingen en klik onder
+Privacy en hulp op Diagnostiek en hulp.
+
+3
+00:00:08,710 --> 00:00:10,380
+Delen staat standaard uit.
+
+4
+00:00:10,630 --> 00:00:13,500
+Zet het aan als je technische
+gegevens wilt delen.
+
+5
+00:00:13,590 --> 00:00:16,550
+Je fragmenten, klembord en
+teksten voor kunstmatige
+
+6
+00:00:16,550 --> 00:00:19,100
+intelligentie blijven buiten de metingen.
+
+7
+00:00:19,270 --> 00:00:22,220
+Klik op Feedback om zelf
+een bericht te schrijven.
+
+8
+00:00:22,310 --> 00:00:25,500
+Beschrijf wat er misging
+en laat privégegevens weg.
+
+9
+00:00:25,830 --> 00:00:27,660
+Kies Bekijk rapport.
+
+10
+00:00:27,750 --> 00:00:30,380
+Hier zie je de fout bij het
+opslaan en het herstel.
+
+11
+00:00:30,630 --> 00:00:31,900
+Controleer de meldingen.
+
+12
+00:00:32,150 --> 00:00:36,060
+Klik op Verstuur rapport en geef
+de rapportcode aan de medewerker.
+
+13
+00:00:36,310 --> 00:00:39,460
+Voor livehulp geef je de
+tijdelijke code aan de medewerker.
+
+14
+00:00:39,510 --> 00:00:43,100
+Pas als je het verzoek bevestigt, kan
+die nieuwe technische meldingen volgen.
+
+15
+00:00:43,350 --> 00:00:45,260
+Sluit het venster om te stoppen.
+
+16
+00:00:45,350 --> 00:00:47,500
+Wil je geen technische
+gegevens meer delen?
+
+17
+00:00:47,670 --> 00:00:48,940
+Zet de schakelaar uit.
+
+18
+00:00:49,190 --> 00:00:52,380
+Cachet wist dan ook de meldingen
+die nog op verzending wachten.
+

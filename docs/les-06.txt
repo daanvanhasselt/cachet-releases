@@ -1,0 +1,11 @@
+Stel dat het bewaren van een fragment mislukt. Open de instellingen en klik onder Privacy en hulp op Diagnostiek en hulp.
+
+Delen staat standaard uit. Zet het aan als je technische gegevens wilt delen. Je fragmenten, klembord en teksten voor kunstmatige intelligentie blijven buiten de metingen.
+
+Klik op Feedback om zelf een bericht te schrijven. Beschrijf wat er misging en laat privégegevens weg.
+
+Kies Bekijk rapport. Hier zie je de fout bij het opslaan en het herstel. Controleer de meldingen. Klik op Verstuur rapport en geef de rapportcode aan de medewerker.
+
+Voor livehulp geef je de tijdelijke code aan de medewerker. Pas als je het verzoek bevestigt, kan die nieuwe technische meldingen volgen. Sluit het venster om te stoppen.
+
+Wil je geen technische gegevens meer delen? Zet de schakelaar uit. Cachet wist dan ook de meldingen die nog op verzending wachten.

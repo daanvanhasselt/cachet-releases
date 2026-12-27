@@ -4,74 +4,83 @@ Met Cachet typ je vaste
 teksten maar één keer.
 
 2
-00:00:03,670 --> 00:00:06,260
+00:00:03,670 --> 00:00:06,220
 Zoek ze met Shift, Command en spatie.
 
 3
-00:00:06,390 --> 00:00:09,350
+00:00:06,310 --> 00:00:09,260
 Maak een fragment,
 bewerk of verwijder het.
 
 4
-00:00:09,350 --> 00:00:11,940
+00:00:09,350 --> 00:00:11,740
 Met Command Z draai je
 de wijziging terug.
 
 5
-00:00:12,070 --> 00:00:14,510
+00:00:12,070 --> 00:00:14,460
 Laat een afkorting automatisch vervangen.
 
 6
-00:00:14,510 --> 00:00:15,740
+00:00:14,550 --> 00:00:15,740
 Vul een naam in.
 
 7
-00:00:15,830 --> 00:00:19,870
+00:00:15,830 --> 00:00:19,740
 Bekijk je tekst met de datum,
 tijd of inhoud van je klembord.
 
 8
-00:00:19,870 --> 00:00:23,470
+00:00:19,830 --> 00:00:23,100
 Een slim fragment kan je selectie
 herschrijven of vertalen.
 
 9
-00:00:23,470 --> 00:00:26,700
+00:00:23,350 --> 00:00:26,380
 Koppel ChatGPT, OpenAI of Anthropic.
 
 10
-00:00:26,790 --> 00:00:28,540
+00:00:26,630 --> 00:00:28,300
 Kies per fragment een model.
 
 11
-00:00:28,870 --> 00:00:31,150
+00:00:28,550 --> 00:00:30,620
 Vind de laatste twintig kopieën terug.
 
 12
-00:00:31,150 --> 00:00:32,220
+00:00:30,870 --> 00:00:32,100
 Schoon links op.
 
 13
-00:00:32,470 --> 00:00:35,180
+00:00:32,150 --> 00:00:34,940
 Kopieer het resultaat
 of voeg het direct in.
 
 14
-00:00:35,510 --> 00:00:38,380
+00:00:35,030 --> 00:00:37,580
 Kies je taal, weergave en sneltoetsen.
 
 15
-00:00:38,470 --> 00:00:42,500
+00:00:37,830 --> 00:00:41,580
 Regel het menubalksymbool,
 starten bij inloggen en updates.
 
 16
-00:00:42,550 --> 00:00:45,870
+00:00:41,750 --> 00:00:44,860
 Bekijk je verbruik en
 exporteer de berekende kosten.
 
 17
-00:00:45,870 --> 00:00:48,700
+00:00:45,110 --> 00:00:48,470
+Deel desgewenst technische
+gegevens, stuur feedback,
+
+18
+00:00:48,470 --> 00:00:50,860
+controleer een rapport of vraag livehulp.
+
+19
+00:00:51,110 --> 00:00:53,980
 Onder Over Cachet lees
 je wat er nieuw is.
 

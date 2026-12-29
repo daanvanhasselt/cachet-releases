@@ -1,48 +1,45 @@
 1
-00:00:00,550 --> 00:00:03,100
-Open de instellingen met
-Command en de komma.
+00:00:00,550 --> 00:00:03,340
+Press Command Comma to open Settings.
 
 2
-00:00:03,430 --> 00:00:05,860
-Hier kies je ook de taal en de weergave.
+00:00:03,430 --> 00:00:06,340
+You can also change the
+language and appearance here.
 
 3
-00:00:05,990 --> 00:00:08,460
-Klik bij Sneltoetsen op Wijzig.
+00:00:06,470 --> 00:00:09,420
+Next to Keyboard Shortcuts, click Edit.
 
 4
-00:00:08,630 --> 00:00:12,380
-Bovenaan staat de sneltoets waarmee
-je Cachet in elke app opent.
+00:00:09,498 --> 00:00:12,698
+The first shortcut opens
+Cachet from any app.
 
 5
-00:00:12,630 --> 00:00:15,500
-Klik op de combinatie naast Open Cachet.
+00:00:12,698 --> 00:00:15,808
+Click the key combination
+next to Open Cachet.
 
 6
-00:00:15,590 --> 00:00:18,540
-Druk bijvoorbeeld op Shift, Command en K.
+00:00:15,885 --> 00:00:17,555
+Try Shift Command K.
 
 7
-00:00:18,950 --> 00:00:21,180
-Met Escape breek je de opname af.
+00:00:17,885 --> 00:00:19,795
+Press Escape to cancel recording.
 
 8
-00:00:21,270 --> 00:00:23,900
-Bij een conflict kun je een
-andere combinatie kiezen.
+00:00:20,045 --> 00:00:24,195
+If another action uses the same keys,
+choose a different combination.
 
 9
-00:00:23,990 --> 00:00:26,140
-Je nieuwe sneltoets werkt meteen.
+00:00:24,284 --> 00:00:26,274
+The shortcut works right away.
 
 10
-00:00:26,310 --> 00:00:27,900
-Met het kruisje wis je hem.
-
-11
-00:00:28,150 --> 00:00:30,540
-Met de ronde pijl
-herstel je de standaard.
+00:00:26,364 --> 00:00:30,834
+Click the cross to remove it, or the
+circular arrow to restore the default.
 

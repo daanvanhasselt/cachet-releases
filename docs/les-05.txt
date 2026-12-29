@@ -1,9 +1,9 @@
-Open de instellingen en ga naar Slimme fragmenten. Klik op Gebruik en kosten.
+Open Settings. Under Smart snippets, click Usage and costs.
 
-Kies een periode. Je kunt ook filteren op aanbieder, model of uitkomst. Hier zie je vier fictieve aanvragen.
+Select a date range. Filter by provider, model, or outcome. This example shows four sample requests.
 
-Cachet berekent kosten met de gemelde tokens en de bekende tarieven. Ontbreekt een tarief, dan blijft het bedrag onbekend. Controleer je factuur bij de aanbieder.
+Cachet estimates costs from reported tokens and known rates. If a rate is missing, the cost stays unknown. Check your provider's invoice for the actual charge.
 
-Groepeer de lijst bijvoorbeeld per model. Klik op een aanvraag om de berekening te bekijken. Je opdracht en het antwoord staan niet in dit overzicht.
+Group the requests by model. Click a row to see how the cost was calculated. The report excludes your prompt and the response.
 
-Klik op Exporteer. Kies het formaat en bewaar de gefilterde gegevens op je Mac.
+Click Export, choose a format, and save the filtered report on your Mac.

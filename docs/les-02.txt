@@ -1,9 +1,9 @@
-Koppel eerst een aanbieder in de instellingen. Selecteer een zin in je teksteditor en zoek in Cachet naar Tekst verbeteren.
+In Settings, connect a provider under Smart snippets. Select a sentence in your editor. Open Cachet and search for semicolon AI.
 
-Je selectie staat al in het tekstveld. Lees ook de opdracht eronder. Pas als je op Genereer klikt, wordt de tekst verstuurd.
+Check the sentence and read the prompt below it. Choose Generate when you are ready to send the text to your provider.
 
-Hier zie je een voorbeeld van een kortere zin. Klik in het antwoord om de tekst zelf nog te wijzigen.
+Here is a shorter request for the schedule. Click in the response to make your own changes.
 
-Voeg bijvoorbeeld een bedankje toe. Druk op Command Return om de geselecteerde zin te vervangen.
+Add a thank you. Press Return to replace the original selection, or Command C to copy the response.
 
-Druk op Command E om een slim fragment te bewerken. Kies een eigen model of kies Standaard om je algemene instelling te volgen.
+To change the model, select the snippet and press Command E. Pick a model, or choose Default to follow your provider settings.

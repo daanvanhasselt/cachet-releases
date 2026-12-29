@@ -1,52 +1,56 @@
 1
-00:00:00,550 --> 00:00:02,940
-Koppel eerst een aanbieder
-in de instellingen.
+00:00:00,550 --> 00:00:03,980
+In Settings, connect a
+provider under Smart snippets.
 
 2
-00:00:03,270 --> 00:00:07,900
-Selecteer een zin in je teksteditor en
-zoek in Cachet naar Tekst verbeteren.
+00:00:04,310 --> 00:00:06,060
+Select a sentence in your editor.
 
 3
-00:00:08,230 --> 00:00:10,300
-Je selectie staat al in het tekstveld.
+00:00:06,310 --> 00:00:09,820
+Open Cachet and search for semicolon AI.
 
 4
-00:00:10,550 --> 00:00:12,220
-Lees ook de opdracht eronder.
+00:00:09,916 --> 00:00:12,786
+Check the sentence and
+read the prompt below it.
 
 5
-00:00:12,550 --> 00:00:15,820
-Pas als je op Genereer klikt,
-wordt de tekst verstuurd.
+00:00:12,876 --> 00:00:16,706
+Choose Generate when you are ready
+to send the text to your provider.
 
 6
-00:00:15,990 --> 00:00:18,220
-Hier zie je een voorbeeld
-van een kortere zin.
+00:00:16,799 --> 00:00:19,349
+Here is a shorter request
+for the schedule.
 
 7
-00:00:18,550 --> 00:00:21,260
-Klik in het antwoord om de
-tekst zelf nog te wijzigen.
+00:00:19,439 --> 00:00:21,989
+Click in the response to
+make your own changes.
 
 8
-00:00:21,430 --> 00:00:23,020
-Voeg bijvoorbeeld een bedankje toe.
+00:00:22,064 --> 00:00:23,334
+Add a thank you.
 
 9
-00:00:23,350 --> 00:00:27,020
-Druk op Command Return om de
-geselecteerde zin te vervangen.
+00:00:23,664 --> 00:00:26,344
+Press Return to replace
+the original selection,
 
 10
-00:00:27,110 --> 00:00:30,300
-Druk op Command E om een
-slim fragment te bewerken.
+00:00:26,344 --> 00:00:29,014
+or Command C to copy the response.
 
 11
-00:00:30,550 --> 00:00:34,940
-Kies een eigen model of kies Standaard
-om je algemene instelling te volgen.
+00:00:29,104 --> 00:00:33,134
+To change the model, select the
+snippet and press Command E.
+
+12
+00:00:33,264 --> 00:00:37,254
+Pick a model, or choose Default
+to follow your provider settings.
 

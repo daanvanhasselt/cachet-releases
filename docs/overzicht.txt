@@ -1,23 +1,23 @@
-Met Cachet typ je vaste teksten maar één keer. Zoek ze met Shift, Command en spatie.
+Open Cachet with Shift Command Space. Search by title, shortcut, or a few words.
 
-Maak een fragment, bewerk of verwijder het. Met Command Z draai je de wijziging terug.
+Create, edit, or delete snippets. Command Z undoes a change. Add fields for names, dates, times, or clipboard text.
 
-Laat een afkorting automatisch vervangen.
+Expand an abbreviation as you type.
 
-Vul een naam in. Bekijk je tekst met de datum, tijd of inhoud van je klembord.
+Fill in a name. Press Return to insert, or Command C to copy.
 
-Een slim fragment kan je selectie herschrijven of vertalen.
+Use a smart snippet to rewrite or translate a selection.
 
-Koppel ChatGPT, OpenAI of Anthropic. Kies per fragment een model.
+Connect ChatGPT, OpenAI, or Anthropic. Choose a model for each snippet.
 
-Vind de laatste twintig kopieën terug.
+Search your last twenty clipboard entries.
 
-Schoon links op. Kopieer het resultaat of voeg het direct in.
+Remove tracking from a link before sharing it.
 
-Kies je taal, weergave en sneltoetsen. Regel het menubalksymbool, starten bij inloggen en updates.
+Customize shortcuts, language, appearance, the menu bar, login, and updates.
 
-Bekijk je verbruik en exporteer de berekende kosten.
+Review your AI usage and export estimated costs.
 
-Deel desgewenst technische gegevens, stuur feedback, controleer een rapport of vraag livehulp.
+Send feedback, review a report, or request live support. Sharing diagnostics and session replay is optional.
 
-Onder Over Cachet lees je wat er nieuw is.
+Check About Cachet for changes. Press Command Question Mark for offline tutorials.

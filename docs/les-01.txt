@@ -1,9 +1,9 @@
-Zet je cursor in een bericht. Open Cachet met Shift, Command en de spatiebalk.
+Place the cursor in a message. Press Shift Command Space to open Cachet without leaving your draft.
 
-Zoek naar Ondertekening. Druk op Return om dit fragment te openen.
+In this example, the snippet is called Signature. Type its title, then press Return to open it.
 
-Typ je naam. Controleer de ondertekening en druk op Return om die in je bericht te zetten.
+Type your name and check the preview. Press Return to insert at the cursor. To copy the whole signature, press Command C with no text selected.
 
-Met Command N maak je een eigen fragment. Zet Naam tussen dubbele accolades voor een invulveld.
+Open Cachet again and press Command N. Name the snippet Welcome. Put the word Name inside two pairs of curly braces to create a field.
 
-Bewaar met Command S. Zoek je nieuwe fragment op de afkorting, of zet automatisch vervangen aan in de instellingen.
+Set the abbreviation to semicolon welcome. Press Command S to save. Search for that abbreviation, or turn on automatic expansion in Settings.

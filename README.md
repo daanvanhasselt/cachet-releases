@@ -1,8 +1,8 @@
 # Cachet voor macOS
 
-Bewaar teksten die je vaak gebruikt. Druk in een tekstveld op **⇧⌘Spatie**, zoek een fragment en druk op Return.
+Bewaar teksten die je vaak gebruikt. Druk in een tekstveld op **⇧⌘Spatie**, zoek een fragment en druk op **Enter** om het in te voegen of op **⌘C** om het te kopiëren.
 
-[Download Cachet voor Mac](https://github.com/daanvanhasselt/cachet-releases/releases/latest) · [Bekijk Cachet in één minuut en volg de zes lessen](https://daanvanhasselt.github.io/cachet-releases/)
+[Download Cachet voor Mac](https://github.com/daanvanhasselt/cachet-releases/releases/latest) · [Bekijk het Engelstalige overzicht en de zes lessen](https://daanvanhasselt.github.io/cachet-releases/)
 
 ## Installeren
 
@@ -13,6 +13,8 @@ Bewaar teksten die je vaak gebruikt. Druk in een tekstveld op **⇧⌘Spatie**, 
 Cachet werkt op Apple Silicon en Intel. In de instellingen (⌘,) kies je of Cachet bij het inloggen start, of het symbool in de menubalk staat en of je automatisch op updates wilt controleren. Je kiest zelf wanneer je een update installeert.
 
 Cachet volgt standaard de taal en weergave van je Mac. In de instellingen kies je ook zelf Engels of Nederlands, licht of donker en je eigen sneltoetsen. Gebruik ⌘Z of ⇧⌘Z in het lege zoekveld om fragmentwijzigingen te herstellen. Via **… → Over Cachet** lees je de versiegeschiedenis offline.
+
+Vanaf 0.5.0 open je de Engelstalige lessen ook offline via **Help → Videolessen** of **⌘?**.
 
 ## Probeer het
 

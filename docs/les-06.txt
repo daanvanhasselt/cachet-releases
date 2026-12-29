@@ -1,11 +1,11 @@
-Stel dat het bewaren van een fragment mislukt. Open de instellingen en klik onder Privacy en hulp op Diagnostiek en hulp.
+Suppose a snippet fails to save. Open Settings. Under Privacy and support, choose Diagnostics and support.
 
-Delen staat standaard uit. Zet het aan als je technische gegevens wilt delen. Je fragmenten, klembord en teksten voor kunstmatige intelligentie blijven buiten de metingen.
+Sharing is off by default. If you enable it, technical measurements exclude your snippets, clipboard contents and AI text.
 
-Klik op Feedback om zelf een bericht te schrijven. Beschrijf wat er misging en laat privégegevens weg.
+Choose Feedback to describe what happened. Leave out private details. Session replay has a separate switch and stops when you quit Cachet.
 
-Kies Bekijk rapport. Hier zie je de fout bij het opslaan en het herstel. Controleer de meldingen. Klik op Verstuur rapport en geef de rapportcode aan de medewerker.
+Choose View report. This example shows a failed save and a successful retry. Review the events before clicking Send report. Give the report code to support.
 
-Voor livehulp geef je de tijdelijke code aan de medewerker. Pas als je het verzoek bevestigt, kan die nieuwe technische meldingen volgen. Sluit het venster om te stoppen.
+For live support, give the temporary code to the person helping you. Confirm the request to share new technical messages. Close the window to stop.
 
-Wil je geen technische gegevens meer delen? Zet de schakelaar uit. Cachet wist dan ook de meldingen die nog op verzending wachten.
+Turn off sharing when you are finished. Cachet also clears any technical data still waiting to be sent.

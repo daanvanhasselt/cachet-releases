@@ -1,48 +1,59 @@
 1
-00:00:00,550 --> 00:00:02,300
-Zet je cursor in een bericht.
+00:00:00,550 --> 00:00:02,460
+Place the cursor in a message.
 
 2
-00:00:02,550 --> 00:00:06,140
-Open Cachet met Shift,
-Command en de spatiebalk.
+00:00:02,550 --> 00:00:07,100
+Press Shift Command Space to open
+Cachet without leaving your draft.
 
 3
-00:00:06,470 --> 00:00:08,220
-Zoek naar Ondertekening.
+00:00:07,173 --> 00:00:10,363
+In this example,
+the snippet is called Signature.
 
 4
-00:00:08,470 --> 00:00:10,860
-Druk op Return om dit fragment te openen.
+00:00:10,453 --> 00:00:13,483
+Type its title,
+then press Return to open it.
 
 5
-00:00:11,110 --> 00:00:11,980
-Typ je naam.
+00:00:13,560 --> 00:00:15,710
+Type your name and check the preview.
 
 6
-00:00:12,230 --> 00:00:16,380
-Controleer de ondertekening en druk op
-Return om die in je bericht te zetten.
+00:00:15,800 --> 00:00:18,350
+Press Return to insert at the cursor.
 
 7
-00:00:16,550 --> 00:00:19,100
-Met Command N maak je een eigen fragment.
+00:00:18,440 --> 00:00:23,230
+To copy the whole signature,
+press Command C with no text selected.
 
 8
-00:00:19,350 --> 00:00:22,580
-Zet Naam tussen dubbele
-accolades voor een invulveld.
+00:00:23,396 --> 00:00:26,546
+Open Cachet again and press Command N.
 
 9
-00:00:22,630 --> 00:00:24,300
-Bewaar met Command S.
+00:00:26,676 --> 00:00:28,586
+Name the snippet Welcome.
 
 10
-00:00:24,630 --> 00:00:26,830
-Zoek je nieuwe fragment op de afkorting,
+00:00:28,676 --> 00:00:33,066
+Put the word Name inside two pairs
+of curly braces to create a field.
 
 11
-00:00:26,830 --> 00:00:29,900
-of zet automatisch vervangen
-aan in de instellingen.
+00:00:33,153 --> 00:00:36,103
+Set the abbreviation
+to semicolon welcome.
+
+12
+00:00:36,353 --> 00:00:38,423
+Press Command S to save.
+
+13
+00:00:38,513 --> 00:00:43,063
+Search for that abbreviation, or turn
+on automatic expansion in Settings.
 

@@ -1,9 +1,9 @@
-Zet de klembordgeschiedenis aan in de instellingen. Kopieer een paar teksten. Open Cachet en druk op Shift Command V.
+Enable clipboard history in Settings. Copy a few lines of text. Open Cachet, then press Shift Command V.
 
-Zoek bijvoorbeeld op planning. Met Return voeg je de tekst in. Met het prullenmandje wis je de geschiedenis.
+Search for schedule. Press Return to insert the highlighted entry. The trash button clears the history.
 
-Kopieer nu een link en zoek in Cachet naar Link opschonen.
+Now copy a web address. Open Cachet and search for semicolon link. Press Return.
 
-Cachet vult het adres van je klembord in. Hieronder zie je de link zonder de reclamecode.
+Cachet fills in the address from the clipboard. The preview keeps the page address and removes the tracking parameter.
 
-Bij dit Amazon-product blijven alleen de winkel en het productnummer over. Druk op Return om in te voegen of Command Return om te kopiëren.
+For this Amazon link, only the storefront and product identifier remain. Press Return to insert the shorter link or Command C to copy it.

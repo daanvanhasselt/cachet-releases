@@ -1,59 +1,55 @@
 1
-00:00:00,550 --> 00:00:03,950
-Open de instellingen en ga
-naar Slimme fragmenten.
+00:00:00,550 --> 00:00:01,980
+Open Settings.
 
 2
-00:00:03,950 --> 00:00:06,270
-Klik op Gebruik en kosten.
+00:00:02,070 --> 00:00:05,820
+Under Smart snippets,
+click Usage and costs.
 
 3
-00:00:06,270 --> 00:00:07,630
-Kies een periode.
+00:00:05,893 --> 00:00:07,483
+Select a date range.
 
 4
-00:00:07,630 --> 00:00:11,630
-Je kunt ook filteren op aanbieder,
-model of uitkomst.
+00:00:07,573 --> 00:00:10,773
+Filter by provider, model, or outcome.
 
 5
-00:00:11,630 --> 00:00:14,150
-Hier zie je vier fictieve aanvragen.
+00:00:10,773 --> 00:00:13,643
+This example shows four sample requests.
 
 6
-00:00:14,150 --> 00:00:17,990
-Cachet berekent kosten met de gemelde
-tokens en de bekende tarieven.
+00:00:13,717 --> 00:00:17,707
+Cachet estimates costs from
+reported tokens and known rates.
 
 7
-00:00:17,990 --> 00:00:21,030
-Ontbreekt een tarief,
-dan blijft het bedrag onbekend.
+00:00:17,797 --> 00:00:20,827
+If a rate is missing,
+the cost stays unknown.
 
 8
-00:00:21,030 --> 00:00:23,140
-Controleer je factuur bij de aanbieder.
+00:00:20,917 --> 00:00:23,787
+Check your provider's invoice
+for the actual charge.
 
 9
-00:00:23,270 --> 00:00:25,820
-Groepeer de lijst bijvoorbeeld per model.
+00:00:23,866 --> 00:00:25,776
+Group the requests by model.
 
 10
-00:00:26,150 --> 00:00:28,950
-Klik op een aanvraag om de
-berekening te bekijken.
+00:00:26,106 --> 00:00:29,186
+Click a row to see how
+the cost was calculated.
 
 11
-00:00:28,950 --> 00:00:31,940
-Je opdracht en het antwoord
-staan niet in dit overzicht.
+00:00:29,186 --> 00:00:32,256
+The report excludes your
+prompt and the response.
 
 12
-00:00:31,990 --> 00:00:33,420
-Klik op Exporteer.
-
-13
-00:00:33,670 --> 00:00:37,100
-Kies het formaat en bewaar de
-gefilterde gegevens op je Mac.
+00:00:32,344 --> 00:00:37,134
+Click Export, choose a format,
+and save the filtered report on your Mac.
 

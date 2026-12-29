@@ -1,7 +1,7 @@
-Open de instellingen met Command en de komma. Hier kies je ook de taal en de weergave. Klik bij Sneltoetsen op Wijzig.
+Press Command Comma to open Settings. You can also change the language and appearance here. Next to Keyboard Shortcuts, click Edit.
 
-Bovenaan staat de sneltoets waarmee je Cachet in elke app opent. Klik op de combinatie naast Open Cachet.
+The first shortcut opens Cachet from any app. Click the key combination next to Open Cachet.
 
-Druk bijvoorbeeld op Shift, Command en K. Met Escape breek je de opname af. Bij een conflict kun je een andere combinatie kiezen.
+Try Shift Command K. Press Escape to cancel recording. If another action uses the same keys, choose a different combination.
 
-Je nieuwe sneltoets werkt meteen. Met het kruisje wis je hem. Met de ronde pijl herstel je de standaard.
+The shortcut works right away. Click the cross to remove it, or the circular arrow to restore the default.

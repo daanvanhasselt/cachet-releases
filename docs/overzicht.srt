@@ -1,86 +1,91 @@
 1
-00:00:00,550 --> 00:00:03,670
-Met Cachet typ je vaste
-teksten maar één keer.
+00:00:00,550 --> 00:00:03,460
+Open Cachet with Shift Command Space.
 
 2
-00:00:03,670 --> 00:00:06,220
-Zoek ze met Shift, Command en spatie.
+00:00:03,590 --> 00:00:06,780
+Search by title,
+shortcut, or a few words.
 
 3
-00:00:06,310 --> 00:00:09,260
-Maak een fragment,
-bewerk of verwijder het.
+00:00:06,859 --> 00:00:09,809
+Create, edit, or delete snippets.
 
 4
-00:00:09,350 --> 00:00:11,740
-Met Command Z draai je
-de wijziging terug.
+00:00:09,899 --> 00:00:12,049
+Command Z undoes a change.
 
 5
-00:00:12,070 --> 00:00:14,460
-Laat een afkorting automatisch vervangen.
+00:00:12,379 --> 00:00:16,689
+Add fields for names, dates,
+times, or clipboard text.
 
 6
-00:00:14,550 --> 00:00:15,740
-Vul een naam in.
+00:00:16,773 --> 00:00:19,403
+Expand an abbreviation as you type.
 
 7
-00:00:15,830 --> 00:00:19,740
-Bekijk je tekst met de datum,
-tijd of inhoud van je klembord.
+00:00:19,478 --> 00:00:20,508
+Fill in a name.
 
 8
-00:00:19,830 --> 00:00:23,100
-Een slim fragment kan je selectie
-herschrijven of vertalen.
+00:00:20,838 --> 00:00:24,748
+Press Return to insert,
+or Command C to copy.
 
 9
-00:00:23,350 --> 00:00:26,380
-Koppel ChatGPT, OpenAI of Anthropic.
+00:00:24,820 --> 00:00:28,650
+Use a smart snippet to rewrite
+or translate a selection.
 
 10
-00:00:26,630 --> 00:00:28,300
-Kies per fragment een model.
+00:00:28,726 --> 00:00:32,396
+Connect ChatGPT, OpenAI, or Anthropic.
 
 11
-00:00:28,550 --> 00:00:30,620
-Vind de laatste twintig kopieën terug.
+00:00:32,726 --> 00:00:34,876
+Choose a model for each snippet.
 
 12
-00:00:30,870 --> 00:00:32,100
-Schoon links op.
+00:00:34,957 --> 00:00:37,747
+Search your last twenty
+clipboard entries.
 
 13
-00:00:32,150 --> 00:00:34,940
-Kopieer het resultaat
-of voeg het direct in.
+00:00:37,818 --> 00:00:40,928
+Remove tracking from a
+link before sharing it.
 
 14
-00:00:35,030 --> 00:00:37,580
-Kies je taal, weergave en sneltoetsen.
+00:00:41,097 --> 00:00:44,177
+Customize shortcuts,
+language, appearance,
 
 15
-00:00:37,830 --> 00:00:41,580
-Regel het menubalksymbool,
-starten bij inloggen en updates.
+00:00:44,177 --> 00:00:47,007
+the menu bar, login, and updates.
 
 16
-00:00:41,750 --> 00:00:44,860
-Bekijk je verbruik en
-exporteer de berekende kosten.
+00:00:47,093 --> 00:00:51,243
+Review your AI usage and
+export estimated costs.
 
 17
-00:00:45,110 --> 00:00:48,470
-Deel desgewenst technische
-gegevens, stuur feedback,
+00:00:51,339 --> 00:00:55,419
+Send feedback, review a report,
+or request live support.
 
 18
-00:00:48,470 --> 00:00:50,860
-controleer een rapport of vraag livehulp.
+00:00:55,419 --> 00:00:58,529
+Sharing diagnostics and
+session replay is optional.
 
 19
-00:00:51,110 --> 00:00:53,980
-Onder Over Cachet lees
-je wat er nieuw is.
+00:00:58,614 --> 00:01:00,684
+Check About Cachet for changes.
+
+20
+00:01:00,934 --> 00:01:04,204
+Press Command Question Mark
+for offline tutorials.
 

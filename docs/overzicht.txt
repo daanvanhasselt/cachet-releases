@@ -18,6 +18,6 @@ Customize shortcuts, language, appearance, the menu bar, login, and updates.
 
 Review your AI usage and export estimated costs.
 
-Send feedback, review a report, or request live support. Sharing diagnostics and session replay is optional.
+Review a report or request live support. Share just diagnostics or show your controls while keeping snippets private.
 
 Check About Cachet for changes. Press Command Question Mark for offline tutorials.

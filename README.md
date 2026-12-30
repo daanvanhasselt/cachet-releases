@@ -30,7 +30,7 @@ Cachet bewaart aanvraagmetadata lokaal in `~/Library/Application Support/Cachet/
 
 Via **Instellingen → Diagnostiek en hulp** kun je vanaf versie 0.3.0 kiezen voor diagnostiek via Coulisse. De maker ontvangt dan foutcodes, crashlocaties, functiegebruik, prestaties en systeemversie. Een willekeurige installatiecode koppelt sessies. De metingen bevatten geen fragmenten, klembord of AI-teksten. Uitzetten stopt het delen en wist de wachtrij.
 
-Je kunt ook zelf feedback schrijven, een rapport controleren en versturen of livehulp starten. Een medewerker ontvangt pas na je bevestiging nieuwe technische meldingen. Sluit het venster om te stoppen.
+Je kunt ook zelf feedback schrijven, een rapport controleren en versturen of livehulp starten. Kies per verzoek voor alleen diagnostiek of laat de medewerker ook de bediening, muis en klikken zien. Fragmenten, AI-teksten en klembordinhoud blijven verborgen. Sluit het venster om te stoppen.
 
 ## Sessie delen
 

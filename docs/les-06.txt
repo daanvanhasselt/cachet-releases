@@ -6,6 +6,6 @@ Choose Feedback to describe what happened. Leave out private details. Session re
 
 Choose View report. This example shows a failed save and a successful retry. Review the events before clicking Send report. Give the report code to support.
 
-For live support, give the temporary code to the person helping you. Confirm the request to share new technical messages. Close the window to stop.
+For live support, give the temporary code to the person helping you. Choose Diagnostics only to share technical events. Choose Diagnostics and live interface to also share the controls, pointer and clicks. Leave this window open and try the action in Cachet. Your snippets stay hidden. Click End live support when you finish.
 
 Turn off sharing when you are finished. Cachet also clears any technical data still waiting to be sent.
